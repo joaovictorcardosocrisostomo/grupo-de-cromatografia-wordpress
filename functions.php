@@ -16,10 +16,10 @@ function cromatografia_asset_version( $relative_path ) {
  * Carrega estilos e scripts do tema.
  */
 function carregar_scripts_cromatografia() {
-    // 1. Fontes Google (Outfit para títulos + Plus Jakarta Sans para leitura)
+    // 1. Fontes Google (Space Grotesk + Inter + JetBrains Mono — estética técnico-editorial)
     wp_enqueue_style(
         'cromatografia-fonts',
-        'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
         array(),
         null
     );
@@ -38,31 +38,7 @@ function carregar_scripts_cromatografia() {
         cromatografia_asset_version( 'assets/css/temas.css' )
     );
 
-    // 3. Swiper apenas na página inicial (onde existem os carrosséis)
-    if ( is_front_page() ) {
-        wp_enqueue_style(
-            'swiper-css',
-            get_template_directory_uri() . '/assets/css/swiper-bundle.min.css',
-            array(),
-            cromatografia_asset_version( 'assets/css/swiper-bundle.min.css' )
-        );
-        wp_enqueue_script(
-            'swiper-js',
-            get_template_directory_uri() . '/assets/js/swiper-bundle.min.js',
-            array(),
-            cromatografia_asset_version( 'assets/js/swiper-bundle.min.js' ),
-            true
-        );
-        wp_enqueue_script(
-            'main-script',
-            get_template_directory_uri() . '/assets/js/script.js',
-            array( 'swiper-js' ),
-            cromatografia_asset_version( 'assets/js/script.js' ),
-            true
-        );
-    }
-
-    // 4. Script global (menu mobile, filtro de notícias, timeline e altura do header)
+    // 3. Script global (menu, tema claro/escuro, busca, filtros e grid/lista)
     wp_enqueue_script(
         'menu-script',
         get_template_directory_uri() . '/assets/js/script-menu.js',

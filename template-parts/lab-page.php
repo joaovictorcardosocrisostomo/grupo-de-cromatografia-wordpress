@@ -23,180 +23,190 @@ $allowed_inline_html = array(
     'em'     => array(),
     'br'     => array(),
 );
+
+$lab_code_label = trim( $hero_highlight, '()' );
 ?>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero-section">
-      <div class="hero-container">
-        <div class="hero-content">
-          <nav class="breadcrumb" aria-label="Navegação estrutural">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Início</a>
-            <span aria-hidden="true">/</span>
-            <a href="<?php echo esc_url( home_url( '/#linhasPesquisa' ) ); ?>">Laboratórios</a>
-            <?php if ( ! empty( $hero_highlight ) ) : ?>
-              <span aria-hidden="true">/</span>
-              <span class="breadcrumb-current"><?php echo esc_html( trim( $hero_highlight, '()' ) ); ?></span>
-            <?php endif; ?>
-          </nav>
+  <main class="shell-main">
+    <div class="shell-container">
 
-          <span class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            Grupo de Cromatografia • UFC
-          </span>
+      <!-- Hero Split Frame -->
+      <section id="hero" class="frame-block hero-frame">
+        <div class="hero-split">
+          <div class="hero-left-cell">
+            <div class="cell-meta-bar">
+              <nav class="mono-breadcrumb" aria-label="Navegação estrutural">
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>">INÍCIO</a>
+                <span aria-hidden="true">/</span>
+                <a href="<?php echo esc_url( home_url( '/#linhasPesquisa' ) ); ?>">LABORATÓRIOS</a>
+                <?php if ( ! empty( $lab_code_label ) ) : ?>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono-code-accent"><?php echo esc_html( strtoupper( $lab_code_label ) ); ?></span>
+                <?php endif; ?>
+              </nav>
+              <span class="mono-code">DQAFQ · UFC</span>
+            </div>
 
-          <h1 class="hero-title">
-            <?php echo wp_kses( $hero_title, $allowed_inline_html ); ?>
-            <?php if ( ! empty( $hero_highlight ) ) : ?>
-              <span class="hero-highlight"><?php echo esc_html( $hero_highlight ); ?></span>
-            <?php endif; ?>
-          </h1>
+            <div class="hero-body">
+              <h1 class="hero-title">
+                <?php echo wp_kses( $hero_title, $allowed_inline_html ); ?>
+                <?php if ( ! empty( $hero_highlight ) ) : ?>
+                  <span class="accent-word"><?php echo esc_html( $hero_highlight ); ?></span>
+                <?php endif; ?>
+              </h1>
 
-          <p class="ptext">
-            <?php echo esc_html( $hero_description ); ?>
-          </p>
+              <p class="hero-desc">
+                <?php echo esc_html( $hero_description ); ?>
+              </p>
 
-          <div class="hero-actions">
-            <a href="#research-section" class="btn-primary">
-              Linhas de Pesquisa <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#equipamentos" class="btn-outline">
-              Ver Equipamentos
-            </a>
-          </div>
-        </div>
-
-        <?php if ( ! empty( $hero_image ) ) : ?>
-          <div class="hero-img">
-            <div class="hero-img-frame">
-              <img
-                src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $hero_image ); ?>"
-                alt="<?php echo esc_attr( $hero_image_alt ); ?>"
-              />
+              <div class="hero-btn-row">
+                <a href="#research-section" class="btn-solid">LINHAS DE PESQUISA</a>
+                <a href="#equipamentos" class="btn-ghost">EQUIPAMENTOS (<?php echo esc_html( count( $equipments ) ); ?>)</a>
+              </div>
             </div>
           </div>
-        <?php endif; ?>
-      </div>
-    </section>
 
-    <!-- Seção de Linhas de Pesquisa -->
-    <section id="research-section" class="section-block section-alt reveal">
-      <div id="research-container" class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">Pesquisa & Desenvolvimento</span>
-          <h2 class="titulo-contato">Linhas de Pesquisa</h2>
+          <?php if ( ! empty( $hero_image ) ) : ?>
+            <div class="hero-right-cell">
+              <div class="cell-meta-bar">
+                <span class="mono-code">LABORATÓRIO · <?php echo esc_html( strtoupper( $lab_code_label ?: $lab_slug ) ); ?></span>
+                <span class="mono-code-accent">EM OPERAÇÃO</span>
+              </div>
+              <div class="hero-media">
+                <img
+                  src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $hero_image ); ?>"
+                  alt="<?php echo esc_attr( $hero_image_alt ); ?>"
+                />
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </section>
+
+      <!-- Linhas de Pesquisa -->
+      <section id="research-section" class="suite-section">
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <span class="toolbar-title">LINHAS DE PESQUISA & ÁREAS DE ATUAÇÃO</span>
+          </div>
+          <div class="toolbar-right">
+            <span class="mono-code"><?php echo esc_html( count( $highlights ) ); ?> FRENTES ATIVAS</span>
+          </div>
         </div>
 
-        <div class="research-content">
-          <div class="research-text">
+        <div class="research-frame">
+          <div class="research-text-cell">
             <?php foreach ( $research_texts as $paragraph ) : ?>
               <p><?php echo wp_kses( $paragraph, $allowed_inline_html ); ?></p>
             <?php endforeach; ?>
           </div>
 
-          <div class="research-highlights">
-            <h3>Áreas de Atuação</h3>
-            <div class="highlights-grid">
-              <?php foreach ( $highlights as $idx => $item ) : ?>
-                <div class="highlight-card">
-                  <span class="highlight-index" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $idx + 1 ) ); ?></span>
-                  <h4><?php echo esc_html( $item['title'] ); ?></h4>
-                  <p><?php echo esc_html( $item['description'] ); ?></p>
-                </div>
-              <?php endforeach; ?>
-            </div>
+          <div class="highlights-subgrid">
+            <?php foreach ( $highlights as $idx => $item ) : ?>
+              <div class="highlight-cell">
+                <span class="mono-code-accent"><?php echo esc_html( sprintf( '%02d', $idx + 1 ) ); ?></span>
+                <h4><?php echo esc_html( $item['title'] ); ?></h4>
+                <p><?php echo esc_html( $item['description'] ); ?></p>
+              </div>
+            <?php endforeach; ?>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Seção de Equipamentos -->
-    <section id="equipamentos" class="section-block reveal">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-eyebrow">Infraestrutura Analítica</span>
-          <h2 class="titulo-equipamentos">Equipamentos</h2>
+      <!-- Equipamentos -->
+      <section id="equipamentos" class="suite-section">
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <span class="toolbar-title">EQUIPAMENTOS (<?php echo esc_html( count( $equipments ) ); ?>)</span>
+          </div>
+          <div class="toolbar-right">
+            <span class="mono-code">INFRAESTRUTURA ANALÍTICA</span>
+          </div>
         </div>
 
-        <div class="lista-equipamentos">
-          <?php foreach ( $equipments as $eq ) : ?>
-            <article class="card-equipamentos">
-              <div class="imagem-equipamento">
-                <?php
-                if ( ! empty( $eq['attachment_id'] ) ) {
-                    echo wp_get_attachment_image(
-                        (int) $eq['attachment_id'],
-                        'large',
-                        false,
-                        array(
-                            'loading' => 'lazy',
-                            'alt'     => $eq['alt'] ?? $eq['name'],
-                        )
-                    );
-                } elseif ( ! empty( $eq['image'] ) ) {
-                    ?>
-                    <img
-                      src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $eq['image'] ); ?>"
-                      alt="<?php echo esc_attr( $eq['alt'] ?? $eq['name'] ); ?>"
-                      loading="lazy"
-                    />
-                    <?php
-                }
-                ?>
+        <div class="equip-grid">
+          <?php foreach ( $equipments as $idx => $eq ) : ?>
+            <article class="suite-cell equip-cell">
+              <div class="cell-meta-bar">
+                <span class="mono-code">EQUIPAMENTO <?php echo esc_html( sprintf( '%02d', $idx + 1 ) ); ?></span>
+                <span class="mono-code-accent"><?php echo esc_html( strtoupper( $lab_code_label ?: $lab_slug ) ); ?></span>
               </div>
-              <div class="texto-equipamento">
-                <h3><?php echo esc_html( $eq['name'] ); ?></h3>
-                <p><?php echo esc_html( $eq['description'] ); ?></p>
+
+              <div class="equip-split">
+                <div class="equip-media">
+                  <?php
+                  if ( ! empty( $eq['attachment_id'] ) ) {
+                      echo wp_get_attachment_image(
+                          (int) $eq['attachment_id'],
+                          'large',
+                          false,
+                          array(
+                              'loading' => 'lazy',
+                              'alt'     => $eq['alt'] ?? $eq['name'],
+                          )
+                      );
+                  } elseif ( ! empty( $eq['image'] ) ) {
+                      ?>
+                      <img
+                        src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $eq['image'] ); ?>"
+                        alt="<?php echo esc_attr( $eq['alt'] ?? $eq['name'] ); ?>"
+                        loading="lazy"
+                      />
+                      <?php
+                  }
+                  ?>
+                </div>
+                <div class="equip-body">
+                  <h3><?php echo esc_html( $eq['name'] ); ?></h3>
+                  <p><?php echo esc_html( $eq['description'] ); ?></p>
+                </div>
               </div>
             </article>
           <?php endforeach; ?>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Seção de Publicações -->
-    <section class="timeline-publi reveal" id="timeline">
-      <div class="section-container timeline-wrapper">
-        <div class="timeline-header">
-          <div>
-            <span class="section-eyebrow section-eyebrow-light">Produção Científica</span>
-            <h2 class="titulo-pesquisas-timeline">Publicações em Destaque</h2>
+      <!-- Publicações -->
+      <section id="timeline" class="suite-section">
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <span class="toolbar-title">PUBLICAÇÕES DO LABORATÓRIO (<?php echo esc_html( count( $publications ) ); ?>)</span>
           </div>
-          <div class="timeline-controls" aria-label="Navegar pelas publicações">
-            <button type="button" class="timeline-nav-btn timeline-prev" aria-label="Publicações anteriores">←</button>
-            <button type="button" class="timeline-nav-btn timeline-next" aria-label="Próximas publicações">→</button>
+          <div class="toolbar-right">
+            <span class="mono-code">PRODUÇÃO CIENTÍFICA</span>
           </div>
         </div>
 
-        <div class="timeline-track-scroll">
-          <ul class="timeline-cards">
-            <?php foreach ( $publications as $pub ) : ?>
-              <li class="timeline-card" data-date="<?php echo esc_attr( $pub['year'] ); ?>">
-                <div class="timeline-card-meta">
-                  <span class="timeline-year-badge"><?php echo esc_html( $pub['year'] ); ?></span>
-                  <span class="timeline-type-pill"><?php echo esc_html( $pub['type'] ); ?></span>
-                </div>
-                <p class="timeline-card-title">
-                  <?php if ( ! empty( $pub['url'] ) ) : ?>
-                    <a href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-                      <?php echo esc_html( $pub['title'] ); ?>
-                    </a>
-                  <?php else : ?>
-                    <?php echo esc_html( $pub['title'] ); ?>
-                  <?php endif; ?>
-                </p>
+        <ul class="pub-index-list">
+          <?php foreach ( $publications as $pub ) : ?>
+            <li class="pub-index-row">
+              <span class="pub-year"><?php echo esc_html( $pub['year'] ); ?></span>
+              <span class="amber-tag pub-type"><?php echo esc_html( strtoupper( $pub['type'] ) ); ?></span>
+              <div class="pub-title">
                 <?php if ( ! empty( $pub['url'] ) ) : ?>
-                  <a class="timeline-card-link" href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-                    Acessar publicação <span aria-hidden="true">↗</span>
+                  <a href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html( $pub['title'] ); ?>
                   </a>
+                <?php else : ?>
+                  <?php echo esc_html( $pub['title'] ); ?>
                 <?php endif; ?>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-      </div>
-    </section>
+              </div>
+              <div class="pub-action">
+                <?php if ( ! empty( $pub['url'] ) ) : ?>
+                  <a href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer" class="mono-link">DOI / LINK ↗</a>
+                <?php else : ?>
+                  <span class="mono-code">—</span>
+                <?php endif; ?>
+              </div>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </section>
 
-    <?php
-    $coordinator_args = ( isset( $lab['coordinator'] ) && is_array( $lab['coordinator'] ) ) ? $lab['coordinator'] : array();
-    get_template_part( 'template-parts/section-coordenacao', null, $coordinator_args );
-    ?>
+      <?php
+      $coordinator_args = ( isset( $lab['coordinator'] ) && is_array( $lab['coordinator'] ) ) ? $lab['coordinator'] : array();
+      get_template_part( 'template-parts/section-coordenacao', null, $coordinator_args );
+      ?>
+
+    </div>
+  </main>

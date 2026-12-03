@@ -1,118 +1,148 @@
-/* ==================== SISTEMA DE DESIGN TOKENS & TEMAS ==================== */
-/* Tokens globais compartilhados + paletas por laboratório em data-theme=""   */
+/* ==================== DESIGN SYSTEM TÉCNICO (REFERÊNCIA ARTCRAFT) ==================== */
+/* Dark mode padrão (#0d0e11 + bordas hairline 1px) + modo claro opcional via data-mode  */
 
 :root {
-  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", -apple-system, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --text-dark: #0f172a;
-  --text-medium: #475569;
-  --text-muted: #64748b;
+  /* Superfícies Dark (padrão fiel à referência) */
+  --bg-page: #0d0e11;
+  --bg-surface: #111216;
+  --bg-elevated: #16181e;
+  --bg-hover: #1b1d25;
+  --bg-input: #0a0b0e;
 
-  --border-color: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-hairline: #252730;
+  --border-strong: #363947;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 9999px;
-  --border-radius: 16px;
+  --text-primary: #f4f5f7;
+  --text-secondary: #a1a6b4;
+  --text-muted: #6c7180;
 
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 24px 50px -12px rgba(15, 23, 42, 0.16);
+  /* Botão principal invertido (branco puro com texto preto — assinatura ArtCraft) */
+  --cta-bg: #ffffff;
+  --cta-text: #0d0e11;
+  --cta-hover: #e5e7ec;
 
-  --container-max: 1240px;
-  --spacing-medium: 1.5rem;
-  --spacing-small: 0.75rem;
-  --line-height-medium: 1.65;
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Tags de destaque / alerta */
+  --tag-amber-text: #e8b35a;
+  --tag-amber-border: rgba(232, 179, 90, 0.35);
+  --tag-amber-bg: rgba(232, 179, 90, 0.07);
+
+  /* Banner superior */
+  --banner-bg: #111926;
+  --banner-border: #25406b;
+
+  /* Paleta por laboratório (usada também na grade da Home) */
+  --lab-croma: #f97316;
+  --lab-labpoa: #3b82f6;
+  --lab-lat: #ef4444;
+  --lab-lanagua: #38bdf8;
+  --lab-labitech: #22c55e;
+  --lab-lta: #2dd4bf;
+
+  --container-max: 1320px;
+  --radius: 2px;
 }
 
-/* TEMA 1: AZUL CLARO - LANAGUA */
+/* Modo Claro opcional (ativado pelo botão ☀ no topo) */
+:root[data-mode="light"] {
+  --bg-page: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f9fafb;
+  --bg-hover: #f1f3f6;
+  --bg-input: #ffffff;
+
+  --border-hairline: #dcdfe6;
+  --border-strong: #b8becb;
+
+  --text-primary: #111318;
+  --text-secondary: #4a505e;
+  --text-muted: #767d8e;
+
+  --cta-bg: #111318;
+  --cta-text: #ffffff;
+  --cta-hover: #2a2e39;
+
+  --tag-amber-text: #9a5b08;
+  --tag-amber-border: rgba(154, 91, 8, 0.32);
+  --tag-amber-bg: rgba(217, 119, 6, 0.08);
+
+  --banner-bg: #eef4ff;
+  --banner-border: #bfd4fa;
+}
+
+/* ===== ACENTOS POR LABORATÓRIO (data-theme="") ===== */
+
+/* TEMA 1: LANAGUA */
 :root[data-theme="light-blue"] {
+  --primary: #38bdf8;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --primary-border: rgba(56, 189, 248, 0.38);
+}
+:root[data-theme="light-blue"][data-mode="light"] {
   --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --primary-darker: #0c4a6e;
   --primary-soft: rgba(2, 132, 199, 0.1);
-  --primary-transparent: rgba(12, 74, 110, 0.55);
-  --secondary: #38bdf8;
-  --accent: #06b6d4;
-  --bg-light: #f0f9ff;
-  --bg-gradient-start: #0369a1;
-  --bg-gradient-end: #083344;
+  --primary-border: rgba(2, 132, 199, 0.35);
 }
 
-/* TEMA 2: AZUL ESCURO - LABPOA / GERAL */
+/* TEMA 2: LABPOA / GERAL */
 :root[data-theme="dark-blue"] {
-  --primary: #0065a8;
-  --primary-dark: #004275;
-  --primary-darker: #06213d;
-  --primary-soft: rgba(0, 101, 168, 0.1);
-  --primary-transparent: rgba(6, 33, 61, 0.58);
-  --secondary: #0ea5e9;
-  --accent: #38bdf8;
-  --bg-light: #eff6ff;
-  --bg-gradient-start: #004e89;
-  --bg-gradient-end: #04192e;
+  --primary: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, 0.14);
+  --primary-border: rgba(59, 130, 246, 0.4);
+}
+:root[data-theme="dark-blue"][data-mode="light"] {
+  --primary: #1d4ed8;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --primary-border: rgba(29, 78, 216, 0.35);
 }
 
-/* TEMA 3: VERDE - LABITECH */
+/* TEMA 3: LABITECH */
 :root[data-theme="green"] {
-  --primary: #059669;
-  --primary-dark: #047857;
-  --primary-darker: #064e3b;
-  --primary-soft: rgba(5, 150, 105, 0.1);
-  --primary-transparent: rgba(6, 78, 59, 0.56);
-  --secondary: #10b981;
-  --accent: #34d399;
-  --bg-light: #ecfdf5;
-  --bg-gradient-start: #047857;
-  --bg-gradient-end: #022c22;
+  --primary: #22c55e;
+  --primary-soft: rgba(34, 197, 94, 0.14);
+  --primary-border: rgba(34, 197, 94, 0.38);
+}
+:root[data-theme="green"][data-mode="light"] {
+  --primary: #15803d;
+  --primary-soft: rgba(21, 128, 61, 0.1);
+  --primary-border: rgba(21, 128, 61, 0.35);
 }
 
-/* TEMA 4: VERMELHO - LAT */
+/* TEMA 4: LAT */
 :root[data-theme="red"] {
+  --primary: #ef4444;
+  --primary-soft: rgba(239, 68, 68, 0.14);
+  --primary-border: rgba(239, 68, 68, 0.38);
+}
+:root[data-theme="red"][data-mode="light"] {
   --primary: #dc2626;
-  --primary-dark: #b91c1c;
-  --primary-darker: #7f1d1d;
   --primary-soft: rgba(220, 38, 38, 0.1);
-  --primary-transparent: rgba(127, 29, 29, 0.56);
-  --secondary: #ef4444;
-  --accent: #fb923c;
-  --bg-light: #fef2f2;
-  --bg-gradient-start: #b91c1c;
-  --bg-gradient-end: #450a0a;
+  --primary-border: rgba(220, 38, 38, 0.35);
 }
 
-/* TEMA 5: LARANJA - LABCROMA */
+/* TEMA 5: LABCROMA */
 :root[data-theme="orange"] {
+  --primary: #f97316;
+  --primary-soft: rgba(249, 115, 22, 0.14);
+  --primary-border: rgba(249, 115, 22, 0.38);
+}
+:root[data-theme="orange"][data-mode="light"] {
   --primary: #ea580c;
-  --primary-dark: #c2410c;
-  --primary-darker: #7c2d12;
   --primary-soft: rgba(234, 88, 12, 0.1);
-  --primary-transparent: rgba(124, 45, 18, 0.56);
-  --secondary: #f97316;
-  --accent: #f59e0b;
-  --bg-light: #fff7ed;
-  --bg-gradient-start: #c2410c;
-  --bg-gradient-end: #431407;
+  --primary-border: rgba(234, 88, 12, 0.35);
 }
 
-/* TEMA 6: TEAL / AZUL-PETRÓLEO - LTA */
+/* TEMA 6: LTA */
 :root[data-theme="teal"] {
+  --primary: #2dd4bf;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --primary-border: rgba(45, 212, 191, 0.38);
+}
+:root[data-theme="teal"][data-mode="light"] {
   --primary: #0f766e;
-  --primary-dark: #0f4c75;
-  --primary-darker: #092742;
-  --primary-soft: rgba(15, 118, 110, 0.11);
-  --primary-transparent: rgba(9, 39, 66, 0.56);
-  --secondary: #1ca59e;
-  --accent: #2dd4bf;
-  --bg-light: #f0fdfa;
-  --bg-gradient-start: #0f766e;
-  --bg-gradient-end: #0b2948;
+  --primary-soft: rgba(15, 118, 110, 0.1);
+  --primary-border: rgba(15, 118, 110, 0.35);
 }

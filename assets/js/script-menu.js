@@ -1,9 +1,30 @@
-/* Menu Mobile, Dropdowns acessíveis, Scroll UX, Filtro de Notícias e Timeline */
+/* Menu Mobile, Toggle Dark/Light, Busca em tempo real, Grid/Lista e Filtro de Notícias */
 const headerEl = document.getElementById("header-div");
 const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
 const menuHeader = document.querySelector("#menuHeader");
+const themeToggleBtn = document.getElementById("theme-toggle");
 const backToTopBtn = document.querySelector(".devolta");
 
+/* --- 1. Alternância Dark / Light (padrão: dark, fiel à referência ArtCraft) --- */
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const isLight = root.getAttribute("data-mode") === "light";
+    if (isLight) {
+      root.removeAttribute("data-mode");
+      try {
+        localStorage.setItem("cromatografia-mode", "dark");
+      } catch (e) {}
+    } else {
+      root.setAttribute("data-mode", "light");
+      try {
+        localStorage.setItem("cromatografia-mode", "light");
+      } catch (e) {}
+    }
+  });
+}
+
+/* --- 2. Menu Mobile e Dropdowns --- */
 function closeMobileMenu() {
   if (!menuHeader) return;
   menuHeader.classList.remove("mobile-menu-active");
@@ -31,7 +52,7 @@ if (mobileMenuBtn && menuHeader) {
         parentDropdown.classList.contains("dropdown-pai") &&
         parentDropdown.querySelector(".dropdown-gaveta");
 
-      if (isDropdownTrigger && window.innerWidth <= 1024) {
+      if (isDropdownTrigger && window.innerWidth <= 960) {
         e.preventDefault();
         const willOpen = !parentDropdown.classList.contains("dropdown-open");
         menuHeader
@@ -48,9 +69,7 @@ if (mobileMenuBtn && menuHeader) {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeMobileMenu();
-    }
+    if (e.key === "Escape") closeMobileMenu();
   });
 
   document.addEventListener("click", (e) => {
@@ -64,12 +83,96 @@ if (mobileMenuBtn && menuHeader) {
   });
 }
 
-/* Sombra no header e visibilidade do botão voltar ao topo */
+/* --- 3. Busca & Alternância Grade/Lista na Suíte de Laboratórios --- */
+const labSearchInput = document.getElementById("lab-search");
+const labsGrid = document.getElementById("labs-suite-grid");
+
+if (labSearchInput && labsGrid) {
+  const labCards = labsGrid.querySelectorAll(".suite-cell");
+  labSearchInput.addEventListener("input", () => {
+    const q = labSearchInput.value.trim().toLowerCase();
+    labCards.forEach((card) => {
+      const hay = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+      card.style.display = !q || hay.includes(q) ? "" : "none";
+    });
+  });
+}
+
+const viewButtons = document.querySelectorAll(".view-btn");
+if (viewButtons.length > 0 && labsGrid) {
+  viewButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      viewButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const mode = btn.getAttribute("data-view");
+      labsGrid.classList.toggle("is-list-view", mode === "list");
+    });
+  });
+}
+
+/* --- 4. Filtro de Notícias por Ano + Busca --- */
+const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+const newsSearchInput = document.getElementById("news-search");
+let currentYearFilter = "all";
+
+function updateNewsVisibility() {
+  const query = newsSearchInput ? newsSearchInput.value.trim().toLowerCase() : "";
+  const cards = document.querySelectorAll(".noticia-card");
+  const yearGroups = document.querySelectorAll(".noticias-content");
+  const yearHeaders = document.querySelectorAll(".noticia-year-section");
+
+  cards.forEach((card) => {
+    const yearMatch = currentYearFilter === "all" || card.getAttribute("data-year") === currentYearFilter;
+    const text = card.getAttribute("data-search") || card.textContent.toLowerCase();
+    const searchMatch = !query || text.includes(query);
+    card.setAttribute("data-hidden", yearMatch && searchMatch ? "false" : "true");
+  });
+
+  yearGroups.forEach((group) => {
+    const year = group.getAttribute("data-year");
+    const visibleCards = group.querySelectorAll('.noticia-card:not([data-hidden="true"])');
+    const show = visibleCards.length > 0;
+    group.setAttribute("data-hidden", show ? "false" : "true");
+    yearHeaders.forEach((h) => {
+      if (h.getAttribute("data-year") === year) {
+        h.setAttribute("data-hidden", show ? "false" : "true");
+      }
+    });
+  });
+}
+
+if (filterButtons.length > 0) {
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      currentYearFilter = button.getAttribute("data-filter") || "all";
+      updateNewsVisibility();
+    });
+  });
+}
+
+if (newsSearchInput) {
+  newsSearchInput.addEventListener("input", updateNewsVisibility);
+}
+
+/* --- 5. Busca em tempo real na Página de Equipe --- */
+const memberSearchInput = document.getElementById("member-search");
+if (memberSearchInput) {
+  const memberCells = document.querySelectorAll(".members-section .suite-cell");
+  memberSearchInput.addEventListener("input", () => {
+    const q = memberSearchInput.value.trim().toLowerCase();
+    memberCells.forEach((cell) => {
+      const hay = (cell.getAttribute("data-search") || "") + " " + cell.textContent.toLowerCase();
+      cell.style.display = !q || hay.includes(q) ? "" : "none";
+    });
+  });
+}
+
+/* --- 6. Botão Voltar ao Topo e Altura do Header --- */
 function handleScrollState() {
   const y = window.scrollY || window.pageYOffset;
-  if (headerEl) {
-    headerEl.classList.toggle("header-scrolled", y > 12);
-  }
   if (backToTopBtn) {
     backToTopBtn.classList.toggle("is-visible", y > 360);
   }
@@ -78,86 +181,6 @@ function handleScrollState() {
 window.addEventListener("scroll", handleScrollState, { passive: true });
 handleScrollState();
 
-/* Filtro de Notícias por Ano (pills) */
-const filterButtons = document.querySelectorAll(".filter-btn");
-if (filterButtons.length > 0) {
-  const noticiasCards = document.querySelectorAll(".noticia-card");
-  const noticiasContainers = document.querySelectorAll(".noticias-content");
-  const noticiasYearSections = document.querySelectorAll(".noticia-year-section");
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", (e) => {
-      e.preventDefault();
-
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
-
-      const selectedYear = button.getAttribute("data-filter");
-
-      const applyFilter = (elements) => {
-        elements.forEach((el) => {
-          const itemYear = el.getAttribute("data-year");
-          const visible = selectedYear === "all" || itemYear === selectedYear;
-          el.setAttribute("data-hidden", visible ? "false" : "true");
-        });
-      };
-
-      applyFilter(noticiasCards);
-      applyFilter(noticiasContainers);
-      applyFilter(noticiasYearSections);
-    });
-  });
-}
-
-/* Controles de rolagem horizontal da Timeline de Publicações */
-document.querySelectorAll(".timeline-wrapper").forEach((wrapper) => {
-  const scroller = wrapper.querySelector(".timeline-track-scroll");
-  const prevBtn = wrapper.querySelector(".timeline-prev");
-  const nextBtn = wrapper.querySelector(".timeline-next");
-
-  if (!scroller) return;
-
-  const scrollAmount = () => Math.min(scroller.clientWidth * 0.8, 420);
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      scroller.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      scroller.scrollBy({ left: scrollAmount(), behavior: "smooth" });
-    });
-  }
-});
-
-/* Scroll Reveal suave (respeita prefers-reduced-motion) */
-const revealElements = document.querySelectorAll(".reveal");
-if (revealElements.length > 0) {
-  const prefersReduced =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (prefersReduced || typeof IntersectionObserver === "undefined") {
-    revealElements.forEach((el) => el.classList.add("is-revealed"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-  }
-}
-
-/* Altura dinâmica do header fixo */
 function updateHeaderHeight() {
   if (!headerEl) return;
   const h = headerEl.offsetHeight;
