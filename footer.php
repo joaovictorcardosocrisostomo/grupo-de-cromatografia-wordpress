@@ -1,49 +1,50 @@
 <?php
-// Lógica para puxar a logo branca correta no rodapé
-$logo_footer = '';
-
-if ( is_page('croma') ) {
-    $logo_footer = 'logotipo labcroma branco.svg';
-} elseif ( is_page('labitech') ) {
-    $logo_footer = 'logotipo labitech branco.svg';
-} elseif ( is_page('lanagua') ) {
-    $logo_footer = 'logotipo lanagua branco.svg';
-} elseif ( is_page('lat') ) {
-    $logo_footer = 'logotipo lat branco.svg';
-} elseif ( is_page('labpoa') ) {
-    $logo_footer = 'logotipo labpoa branco.svg';
-}
+$page_ctx = cromatografia_get_page_context();
+$brand_uri = get_template_directory_uri() . '/assets/img/brand/';
 ?>
-
     <footer>
       <div id="footer-div">
-        
-        <?php if ( is_front_page() || is_home() || is_page('equipe') || is_page('noticias') ) : ?>
-            <div id="logoHeader">
-              <div>
-                <div class="logo"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/logo labitech branco.svg" alt=""></div>
-                <div class="logo"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/logo lanagua branco.svg" alt=""></div>
-                <div class="logo"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/logo labpoa branco.svg" alt=""></div>
-                <div class="logo"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/logo labcroma branco.svg" alt=""></div>
-                <div class="logo"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/logo lat branco.svg" alt=""></div>
-              </div>
-            </div>
+        <?php if ( ! empty( $page_ctx['logo_footer'] ) ) : ?>
+          <div class="footer-container">
+            <img
+              src="<?php echo esc_url( $brand_uri . $page_ctx['logo_footer'] ); ?>"
+              alt="<?php echo esc_attr( $page_ctx['logo_alt'] ); ?>"
+              loading="lazy"
+            />
+          </div>
         <?php else : ?>
-            <div class="footer-container">
-              <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/<?php echo esc_attr( $logo_footer ); ?>" alt="Logo Rodapé" />
-            </div>
+          <div class="footer-logos">
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-labitech-branco.svg' ); ?>" alt="Logo LabItech" loading="lazy" /></div>
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-lanagua-branco.svg' ); ?>" alt="Logo Lanagua" loading="lazy" /></div>
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-labpoa-branco.svg' ); ?>" alt="Logo LabPOA" loading="lazy" /></div>
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-labcroma-branco.svg' ); ?>" alt="Logo LabCroma" loading="lazy" /></div>
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-lat-branco.svg' ); ?>" alt="Logo LAT" loading="lazy" /></div>
+            <div class="logo"><img src="<?php echo esc_url( $brand_uri . 'logo-lta-branco.png' ); ?>" alt="Logo LTA" loading="lazy" /></div>
+          </div>
         <?php endif; ?>
 
-        <div class="footer-container"><p>Todos os direitos reservados</p></div>
         <div class="footer-container">
-          <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/brand/ufc-logo.svg" alt="UFC" class="logo-ufc"/>
+          <p>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> Grupo de Cromatografia — UFC. Todos os direitos reservados.</p>
+        </div>
+
+        <div class="footer-container">
+          <img
+            src="<?php echo esc_url( $brand_uri . 'ufc-logo.svg' ); ?>"
+            alt="Universidade Federal do Ceará (UFC)"
+            class="logo-ufc"
+            loading="lazy"
+          />
         </div>
       </div>
     </footer>
 
     <div>
-      <a href="#hero" class="devolta" aria-label="Retornar ao topo">
-        <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/img/icons/arrow-down.svg" alt="Seta subir" />
+      <a href="#top" class="devolta" aria-label="Retornar ao topo">
+        <img
+          src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/icons/arrow-down.svg' ); ?>"
+          alt=""
+          role="presentation"
+        />
       </a>
     </div>
 

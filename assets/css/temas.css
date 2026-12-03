@@ -1,19 +1,20 @@
 /* ==================== SISTEMA DE TEMAS CSS ==================== */
 /* Cada tema define variáveis primária, secundária, accent e backgrounds */
-/* Os temas são aplicados via data-theme="" no elemento <html> ou <body> */
+/* Os temas são aplicados via data-theme="" no elemento <html> */
 
-/* TEMA 1: AZUL CLARO - LAN ÁGUA */
+/* TEMA 1: AZUL CLARO - LANAGUA */
 :root[data-theme="light-blue"] {
-  --primary: #1e88e5;
+  --primary: #1565c0;
   --primary-dark: #0b5d9c;
-  --primary-darker: #005995;
+  --primary-darker: #004478;
+  --primary-transparent: rgba(21, 101, 192, 0.45);
   --secondary: #42a5f5;
   --accent: #00b1c8;
   --bg-light: #f5f7ff;
   --bg-gradient-start: #1e88e5;
-  --bg-gradient-end: #00b1c8;
-  --text-dark: #426f8b;
-  --text-medium: #666;
+  --bg-gradient-end: #00838f;
+  --text-dark: #1d3b53;
+  --text-medium: #4f5d6b;
   --border-color: rgba(0, 0, 0, 0.1);
   --border-radius: 8px;
   --spacing-medium: 1.5rem;
@@ -21,12 +22,12 @@
   --line-height-medium: 1.6;
 }
 
-/* TEMA 2: AZUL ESCURO - LABPOA */
+/* TEMA 2: AZUL ESCURO - LABPOA / GERAL */
 :root[data-theme="dark-blue"] {
   --primary: #0065a8;
   --primary-dark: #003d66;
   --primary-darker: #001f33;
-  --primary-transparent: #02569779;
+  --primary-transparent: rgba(2, 86, 151, 0.47);
   --secondary: #0099ff;
   --accent: #6ddefa;
   --bg-light: #e3f2fd;
@@ -43,17 +44,18 @@
 
 /* TEMA 3: VERDE - LABITECH */
 :root[data-theme="green"] {
-  --primary: #00c853;
-  --primary-dark: #00a040;
-  --primary-darker: #006e2d;
+  --primary: #008a3a;
+  --primary-dark: #006e2d;
+  --primary-darker: #004d1f;
+  --primary-transparent: rgba(0, 138, 58, 0.45);
   --secondary: #26c485;
   --accent: #3bfaae;
   --bg-light: #f1f8f4;
-  --bg-gradient-start: #00c853;
-  --bg-gradient-end: #016623;
-  --text-dark: #227538;
-  --text-medium: #4a7c5a;
-  --border-color: rgba(0, 100, 50, 0.1);
+  --bg-gradient-start: #00a040;
+  --bg-gradient-end: #014d1b;
+  --text-dark: #164b25;
+  --text-medium: #3b5e46;
+  --border-color: rgba(0, 100, 50, 0.12);
   --border-radius: 8px;
   --spacing-medium: 1.5rem;
   --spacing-small: 0.75rem;
@@ -62,36 +64,58 @@
 
 /* TEMA 4: VERMELHO - LAT */
 :root[data-theme="red"] {
-  --primary: #d32f2f;
-  --primary-dark: #b71c1c;
-  --primary-darker: #7b1010;
+  --primary: #c62828;
+  --primary-dark: #9a1b1b;
+  --primary-darker: #6d1010;
+  --primary-transparent: rgba(198, 40, 40, 0.45);
   --secondary: #e57373;
   --accent: #fcad7f;
   --bg-light: #ffebee;
-  --bg-gradient-start: #d32f2f;
-  --bg-gradient-end: #7b1010;
-  --text-dark: #e30505;
-  --text-medium: #8b3a3a;
-  --border-color: rgba(200, 50, 50, 0.1);
+  --bg-gradient-start: #c62828;
+  --bg-gradient-end: #6d1010;
+  --text-dark: #4a1c1c;
+  --text-medium: #6b3838;
+  --border-color: rgba(200, 50, 50, 0.12);
   --border-radius: 8px;
   --spacing-medium: 1.5rem;
   --spacing-small: 0.75rem;
   --line-height-medium: 1.6;
 }
 
-/* TEMA 5: LARANJA - CROMA */
+/* TEMA 5: LARANJA - LABCROMA */
 :root[data-theme="orange"] {
-  --primary: #ff7043;
-  --primary-dark: #e64a19;
-  --primary-darker: #bf360c;
-  --secondary: #ffab91;
+  --primary: #d84315;
+  --primary-dark: #bf360c;
+  --primary-darker: #8d2506;
+  --primary-transparent: rgba(216, 67, 21, 0.45);
+  --secondary: #ff8a65;
   --accent: #fce250;
-  --bg-light: #ffe0b2;
-  --bg-gradient-start: #ff7043;
-  --bg-gradient-end: #bf360c;
-  --text-dark: #c0500b;
-  --text-medium: #8b5a2b;
-  --border-color: rgba(230, 74, 25, 0.1);
+  --bg-light: #fff3e0;
+  --bg-gradient-start: #e64a19;
+  --bg-gradient-end: #8d2506;
+  --text-dark: #4e260e;
+  --text-medium: #6d4c3d;
+  --border-color: rgba(230, 74, 25, 0.12);
+  --border-radius: 8px;
+  --spacing-medium: 1.5rem;
+  --spacing-small: 0.75rem;
+  --line-height-medium: 1.6;
+}
+
+/* TEMA 6: TEAL / AZUL-PETRÓLEO - LTA */
+:root[data-theme="teal"] {
+  --primary: #147a8c;
+  --primary-dark: #0f4c75;
+  --primary-darker: #0a2e4d;
+  --primary-transparent: rgba(20, 122, 140, 0.45);
+  --secondary: #1ca59e;
+  --accent: #2ec4b6;
+  --bg-light: #e8f6f7;
+  --bg-gradient-start: #1ca59e;
+  --bg-gradient-end: #16487f;
+  --text-dark: #0f2c44;
+  --text-medium: #3d5a6c;
+  --border-color: rgba(15, 76, 117, 0.14);
   --border-radius: 8px;
   --spacing-medium: 1.5rem;
   --spacing-small: 0.75rem;

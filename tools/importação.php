@@ -31,9 +31,9 @@ function importacao_magica_membros_cromatografia() {
         ['nome' => 'Jhonyson Arruda C. Guedes', 'desc' => 'Professor do Departamento de Físico-Química e Química Analítica', 'cargo' => 'coordenador', 'img' => 'jhony.jpg', 'rg' => 'https://www.researchgate.net/profile/Jhonyson-Guedes', 'lattes' => 'http://lattes.cnpq.br/2704350967341344', 'orcid' => 'https://orcid.org/0000-0002-8317-9338'],
         
         // PESQUISADORES
-        ['nome' => 'Jefferson Pereira Ribeiro', 'desc' => 'Engenharia Cívil', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
+        ['nome' => 'Jefferson Pereira Ribeiro', 'desc' => 'Engenharia Civil', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
         ['nome' => 'Juliene Tomé Oliveira', 'desc' => 'Química Analítica', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
-        ['nome' => 'Eliezer Fares Abdala Neto', 'desc' => 'Engenharia Cívil', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
+        ['nome' => 'Eliezer Fares Abdala Neto', 'desc' => 'Engenharia Civil', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
         ['nome' => 'Rouse da Silva Costa', 'desc' => 'Química Analítica', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
         ['nome' => 'Tatiana Sainara Maia Fernandes', 'desc' => 'Engenharia Civil (Saneamento Ambiental)', 'cargo' => 'pesquisador', 'img' => 'tatiana.jpg', 'rg' => 'https://www.researchgate.net/profile/T-Fernandes-2/research', 'lattes' => 'http://lattes.cnpq.br/0550193077852389', 'orcid' => 'http://orcid.org/0000-0003-2961-5124'],
         ['nome' => 'Carlos Emanuel de Carvalho Magalhães', 'desc' => 'Química Analítica', 'cargo' => 'pesquisador', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
@@ -72,8 +72,8 @@ function importacao_magica_membros_cromatografia() {
         // ALUMNI DOUTORADO (Amostra para o script)
         ['nome' => 'Iara Jennifer M. Duarte', 'desc' => 'Engenharia Civil (2024)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
         ['nome' => 'Hélio O. do Nascimento', 'desc' => 'Química Analítica (2023)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
-        ['nome' => 'Weslenn M. da Costa', 'desc' => 'Engenharia Cívil (2022)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
-        ['nome' => 'Liana Geisa C. Maia', 'desc' => 'Engenharia Cívil (2021)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
+        ['nome' => 'Weslenn M. da Costa', 'desc' => 'Engenharia Civil (2022)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
+        ['nome' => 'Liana Geisa C. Maia', 'desc' => 'Engenharia Civil (2021)', 'cargo' => 'alumni-doutorado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
         
         // ALUMNI MESTRADO E IC (Amostra para o script)
         ['nome' => 'Ricardo Jadson da S. Nascimento', 'desc' => 'Química Analítica (2025)', 'cargo' => 'alumni-mestrado', 'img' => '', 'rg' => '', 'lattes' => '', 'orcid' => ''],
