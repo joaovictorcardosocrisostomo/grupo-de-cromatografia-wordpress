@@ -2,7 +2,7 @@
 
     <main>
       <section id="noticias" class="noticias-page-section">
-        <div class="noticias-container">
+        <div class="noticias-container section-container">
           <?php
           $busca_noticias = new WP_Query(
               array(
@@ -13,7 +13,6 @@
               )
           );
 
-          // Coleta os anos existentes diretamente dos posts carregados (evita query SQL extra)
           $anos_publicados = array();
           if ( ! empty( $busca_noticias->posts ) ) {
               foreach ( $busca_noticias->posts as $post_item ) {
@@ -25,35 +24,19 @@
           }
           ?>
 
-          <div class="noticias-header-bar">
+          <div class="page-hero-header">
+            <span class="section-eyebrow">Divulgação Científica</span>
             <h1 class="titulo-noticias">Notícias</h1>
+            <p class="section-subtitle">Acompanhe novidades, publicações de destaque, eventos e conquistas do Grupo de Cromatografia da UFC.</p>
 
             <?php if ( ! empty( $anos_publicados ) ) : ?>
-              <div id="filtro-data">
-                <ul class="menu filtro-data-menu">
-                  <li class="dropdown-pai">
-                    <button
-                      type="button"
-                      class="filtro-data-toggle"
-                      aria-haspopup="true"
-                      aria-expanded="false"
-                    >
-                      Filtrar por Ano ▾
-                    </button>
-                    <ul class="dropdown-gaveta filtro-data-dropdown" id="ano-filter-dropdown">
-                      <li>
-                        <button type="button" class="filter-btn" data-filter="all">Todos</button>
-                      </li>
-                      <?php foreach ( $anos_publicados as $ano_filtro ) : ?>
-                        <li>
-                          <button type="button" class="filter-btn" data-filter="<?php echo esc_attr( $ano_filtro ); ?>">
-                            <?php echo esc_html( $ano_filtro ); ?>
-                          </button>
-                        </li>
-                      <?php endforeach; ?>
-                    </ul>
-                  </li>
-                </ul>
+              <div class="filter-pills" role="group" aria-label="Filtrar notícias por ano">
+                <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                <?php foreach ( $anos_publicados as $ano_filtro ) : ?>
+                  <button type="button" class="filter-btn" data-filter="<?php echo esc_attr( $ano_filtro ); ?>">
+                    <?php echo esc_html( $ano_filtro ); ?>
+                  </button>
+                <?php endforeach; ?>
               </div>
             <?php endif; ?>
           </div>
@@ -81,7 +64,7 @@
                   ?>
 
                   <article class="noticia-card" data-year="<?php echo esc_attr( $ano_atual ); ?>">
-                    <div class="noticia-imagem">
+                    <a href="<?php the_permalink(); ?>" class="noticia-imagem">
                       <?php
                       if ( has_post_thumbnail() ) {
                           the_post_thumbnail( 'large', array( 'loading' => 'lazy' ) );
@@ -89,11 +72,18 @@
                           echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title() ) . '" class="noticia-imagem-fallback" loading="lazy" />';
                       }
                       ?>
-                    </div>
+                    </a>
 
-                    <h3><?php the_title(); ?></h3>
-                    <?php the_excerpt(); ?>
-                    <a href="<?php the_permalink(); ?>">Leia mais</a>
+                    <div class="noticia-body">
+                      <time class="noticia-date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+                        <?php echo esc_html( get_the_date() ); ?>
+                      </time>
+                      <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                      <div class="noticia-excerpt"><?php the_excerpt(); ?></div>
+                      <a href="<?php the_permalink(); ?>" class="noticia-read-more">
+                        Ler notícia <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
                   </article>
                   <?php
               endwhile;
@@ -103,7 +93,7 @@
           else :
               ?>
               <div class="noticias-content">
-                <p>Nenhuma notícia encontrada.</p>
+                <p class="empty-state">Nenhuma notícia encontrada.</p>
               </div>
           <?php endif; ?>
         </div>

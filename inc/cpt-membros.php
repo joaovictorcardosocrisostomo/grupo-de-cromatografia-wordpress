@@ -179,6 +179,16 @@ function cromatografia_renderizar_membros( $slug_cargo, $tipo_card = 'member-car
                                 'alt'     => sprintf( 'Foto de %s', $nome ),
                             )
                         );
+                    } else {
+                        $partes   = preg_split( '/\s+/', trim( $nome ) );
+                        $iniciais = '';
+                        if ( ! empty( $partes[0] ) ) {
+                            $iniciais .= mb_strtoupper( mb_substr( $partes[0], 0, 1 ) );
+                        }
+                        if ( count( $partes ) > 1 ) {
+                            $iniciais .= mb_strtoupper( mb_substr( end( $partes ), 0, 1 ) );
+                        }
+                        echo '<span class="member-initials" aria-hidden="true">' . esc_html( $iniciais ) . '</span>';
                     }
                     ?>
                 </div>

@@ -16,10 +16,10 @@ function cromatografia_asset_version( $relative_path ) {
  * Carrega estilos e scripts do tema.
  */
 function carregar_scripts_cromatografia() {
-    // 1. Fontes Google (Montserrat e Outfit) sem @import bloqueante no CSS
+    // 1. Fontes Google (Outfit para títulos + Plus Jakarta Sans para leitura)
     wp_enqueue_style(
         'cromatografia-fonts',
-        'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap',
+        'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
         array(),
         null
     );

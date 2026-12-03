@@ -23,6 +23,8 @@ $page_ctx = cromatografia_get_page_context();
                   alt="<?php echo esc_attr( $page_ctx['logo_alt'] ); ?>"
                   class="logo"
                 />
+              <?php else : ?>
+                <span class="brand-dot" aria-hidden="true"></span>
               <?php endif; ?>
 
               <?php if ( ! empty( $page_ctx['title'] ) ) : ?>
@@ -38,7 +40,11 @@ $page_ctx = cromatografia_get_page_context();
             aria-expanded="false"
             aria-controls="menuHeader"
           >
-            ☰
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
           </button>
 
           <nav id="menuHeader" aria-label="Menu principal">
@@ -55,18 +61,22 @@ $page_ctx = cromatografia_get_page_context();
             } else {
                 ?>
                 <ul class="menu">
-                  <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Início</a></li>
+                  <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo is_front_page() ? 'is-active' : ''; ?>">Início</a></li>
 
                   <li class="dropdown-pai">
-                    <a href="<?php echo esc_url( home_url( '/#noticias' ) ); ?>" aria-haspopup="true">Notícias</a>
+                    <a href="<?php echo esc_url( home_url( '/#noticias' ) ); ?>" aria-haspopup="true" class="<?php echo ( is_page( 'noticias' ) || is_singular( 'post' ) ) ? 'is-active' : ''; ?>">
+                      Notícias <span class="nav-chevron" aria-hidden="true"></span>
+                    </a>
                     <ul class="dropdown-gaveta">
                       <li><a href="<?php echo esc_url( home_url( '/#noticias' ) ); ?>">Recentes</a></li>
-                      <li><a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>">Todas</a></li>
+                      <li><a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>">Todas as notícias</a></li>
                     </ul>
                   </li>
 
                   <li class="dropdown-pai">
-                    <a href="<?php echo esc_url( home_url( '/#linhasPesquisa' ) ); ?>" aria-haspopup="true">Pesquisas</a>
+                    <a href="<?php echo esc_url( home_url( '/#linhasPesquisa' ) ); ?>" aria-haspopup="true" class="<?php echo ! empty( $page_ctx['is_lab'] ) ? 'is-active' : ''; ?>">
+                      Laboratórios <span class="nav-chevron" aria-hidden="true"></span>
+                    </a>
                     <ul class="dropdown-gaveta">
                       <li><a href="<?php echo esc_url( home_url( '/labpoa' ) ); ?>">LabPOA</a></li>
                       <li><a href="<?php echo esc_url( home_url( '/lat' ) ); ?>">LAT</a></li>
@@ -80,10 +90,12 @@ $page_ctx = cromatografia_get_page_context();
                   <li><a href="<?php echo esc_url( home_url( '/#publicacoes' ) ); ?>">Publicações</a></li>
 
                   <li class="dropdown-pai">
-                    <a href="<?php echo esc_url( home_url( '/#coordenacao' ) ); ?>" aria-haspopup="true">Membros</a>
+                    <a href="<?php echo esc_url( home_url( '/#coordenacao' ) ); ?>" aria-haspopup="true" class="<?php echo is_page( 'equipe' ) ? 'is-active' : ''; ?>">
+                      Equipe <span class="nav-chevron" aria-hidden="true"></span>
+                    </a>
                     <ul class="dropdown-gaveta">
                       <li><a href="<?php echo esc_url( home_url( '/#coordenacao' ) ); ?>">Coordenação</a></li>
-                      <li><a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>">Outros</a></li>
+                      <li><a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>">Todos os membros</a></li>
                     </ul>
                   </li>
                 </ul>

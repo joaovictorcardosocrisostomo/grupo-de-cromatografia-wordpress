@@ -1,11 +1,14 @@
-/* Menu Mobile e Dropdowns acessíveis */
+/* Menu Mobile, Dropdowns acessíveis, Scroll UX, Filtro de Notícias e Timeline */
+const headerEl = document.getElementById("header-div");
 const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
 const menuHeader = document.querySelector("#menuHeader");
+const backToTopBtn = document.querySelector(".devolta");
 
 function closeMobileMenu() {
   if (!menuHeader) return;
   menuHeader.classList.remove("mobile-menu-active");
   if (mobileMenuBtn) {
+    mobileMenuBtn.classList.remove("is-open");
     mobileMenuBtn.setAttribute("aria-expanded", "false");
   }
   menuHeader.querySelectorAll(".dropdown-pai.dropdown-open").forEach((item) => {
@@ -16,10 +19,10 @@ function closeMobileMenu() {
 if (mobileMenuBtn && menuHeader) {
   mobileMenuBtn.addEventListener("click", () => {
     const isOpen = menuHeader.classList.toggle("mobile-menu-active");
+    mobileMenuBtn.classList.toggle("is-open", isOpen);
     mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // Gerencia cliques nos links do menu (permite abrir dropdowns no mobile)
   menuHeader.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", (e) => {
       const parentDropdown = link.parentElement;
@@ -44,7 +47,6 @@ if (mobileMenuBtn && menuHeader) {
     });
   });
 
-  // Fecha menu mobile com Escape ou clique fora
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeMobileMenu();
@@ -62,34 +64,22 @@ if (mobileMenuBtn && menuHeader) {
   });
 }
 
-/* Filtro de Notícias por Ano */
-const filterButtons = document.querySelectorAll(".filter-btn");
-const filterDropdownToggle = document.querySelector(".filtro-data-toggle");
-const filterDropdownParent = filterDropdownToggle
-  ? filterDropdownToggle.closest(".dropdown-pai")
-  : null;
-
-if (filterDropdownToggle && filterDropdownParent) {
-  filterDropdownToggle.addEventListener("click", () => {
-    const isOpen = filterDropdownParent.classList.toggle("dropdown-open");
-    filterDropdownToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!filterDropdownParent.contains(e.target)) {
-      filterDropdownParent.classList.remove("dropdown-open");
-      filterDropdownToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      filterDropdownParent.classList.remove("dropdown-open");
-      filterDropdownToggle.setAttribute("aria-expanded", "false");
-    }
-  });
+/* Sombra no header e visibilidade do botão voltar ao topo */
+function handleScrollState() {
+  const y = window.scrollY || window.pageYOffset;
+  if (headerEl) {
+    headerEl.classList.toggle("header-scrolled", y > 12);
+  }
+  if (backToTopBtn) {
+    backToTopBtn.classList.toggle("is-visible", y > 360);
+  }
 }
 
+window.addEventListener("scroll", handleScrollState, { passive: true });
+handleScrollState();
+
+/* Filtro de Notícias por Ano (pills) */
+const filterButtons = document.querySelectorAll(".filter-btn");
 if (filterButtons.length > 0) {
   const noticiasCards = document.querySelectorAll(".noticia-card");
   const noticiasContainers = document.querySelectorAll(".noticias-content");
@@ -115,34 +105,62 @@ if (filterButtons.length > 0) {
       applyFilter(noticiasCards);
       applyFilter(noticiasContainers);
       applyFilter(noticiasYearSections);
-
-      if (filterDropdownToggle && filterDropdownParent) {
-        filterDropdownToggle.textContent =
-          selectedYear === "all"
-            ? "Filtrar por Ano ▾"
-            : `Ano: ${selectedYear} ▾`;
-        filterDropdownParent.classList.remove("dropdown-open");
-        filterDropdownToggle.setAttribute("aria-expanded", "false");
-      }
     });
   });
+}
 
-  const defaultFilter = document.querySelector(".filter-btn[data-filter='all']");
-  if (defaultFilter) {
-    defaultFilter.classList.add("active");
+/* Controles de rolagem horizontal da Timeline de Publicações */
+document.querySelectorAll(".timeline-wrapper").forEach((wrapper) => {
+  const scroller = wrapper.querySelector(".timeline-track-scroll");
+  const prevBtn = wrapper.querySelector(".timeline-prev");
+  const nextBtn = wrapper.querySelector(".timeline-next");
+
+  if (!scroller) return;
+
+  const scrollAmount = () => Math.min(scroller.clientWidth * 0.8, 420);
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      scroller.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      scroller.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+    });
+  }
+});
+
+/* Scroll Reveal suave (respeita prefers-reduced-motion) */
+const revealElements = document.querySelectorAll(".reveal");
+if (revealElements.length > 0) {
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReduced || typeof IntersectionObserver === "undefined") {
+    revealElements.forEach((el) => el.classList.add("is-revealed"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
   }
 }
 
-/* Interação na timeline de publicações */
-document.querySelectorAll(".timeline li .data").forEach((item) => {
-  item.addEventListener("click", () => item.classList.toggle("show"));
-});
-
-/* Altura dinâmica do header fixo para compensar padding-top do body */
+/* Altura dinâmica do header fixo */
 function updateHeaderHeight() {
-  const header = document.getElementById("header-div");
-  if (!header) return;
-  const h = header.offsetHeight;
+  if (!headerEl) return;
+  const h = headerEl.offsetHeight;
   document.documentElement.style.setProperty("--header-height", h + "px");
   document.body.style.paddingTop = h + "px";
 }
