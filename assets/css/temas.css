@@ -2,7 +2,7 @@
 /* Tipografia serifada acadêmica + sans limpa + cor institucional por laboratório    */
 
 :root {
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Superfícies editoriais claras + faixas escuras de contraste */

@@ -16,10 +16,10 @@ function cromatografia_asset_version( $relative_path ) {
  * Carrega estilos e scripts do tema.
  */
 function carregar_scripts_cromatografia() {
-    // 1. Fontes Google (Playfair Display serifada editorial + DM Sans limpa)
+    // 1. Fontes Google (Plus Jakarta Sans nos títulos + DM Sans para leitura)
     wp_enqueue_style(
         'cromatografia-fonts',
-        'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Playfair+Display:ital,wght@0,500..700;1,500..600&display=swap',
+        'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
         array(),
         null
     );
