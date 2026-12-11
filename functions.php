@@ -16,29 +16,29 @@ function cromatografia_asset_version( $relative_path ) {
  * Carrega estilos e scripts do tema.
  */
 function carregar_scripts_cromatografia() {
-    // 1. Fontes Google (Space Grotesk + Inter + JetBrains Mono — estética técnico-editorial)
+    // 1. Fontes Google (Playfair Display serifada editorial + DM Sans limpa)
     wp_enqueue_style(
         'cromatografia-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Playfair+Display:ital,wght@0,500..700;1,500..600&display=swap',
         array(),
         null
     );
 
     // 2. Estilos principais
     wp_enqueue_style(
-        'main-style',
-        get_template_directory_uri() . '/assets/css/style.css',
-        array( 'cromatografia-fonts' ),
-        cromatografia_asset_version( 'assets/css/style.css' )
-    );
-    wp_enqueue_style(
         'temas-style',
         get_template_directory_uri() . '/assets/css/temas.css',
-        array( 'main-style' ),
+        array( 'cromatografia-fonts' ),
         cromatografia_asset_version( 'assets/css/temas.css' )
     );
+    wp_enqueue_style(
+        'main-style',
+        get_template_directory_uri() . '/assets/css/style.css',
+        array( 'temas-style' ),
+        cromatografia_asset_version( 'assets/css/style.css' )
+    );
 
-    // 3. Script global (menu, tema claro/escuro, busca, filtros e grid/lista)
+    // 3. Script global (menu, busca, filtro de notícias, scroll UX)
     wp_enqueue_script(
         'menu-script',
         get_template_directory_uri() . '/assets/js/script-menu.js',
@@ -79,6 +79,8 @@ function cromatografia_get_page_context() {
         'logo_footer' => '',
         'logo_alt'    => 'Grupo de Cromatografia',
         'title'       => 'Grupo de Cromatografia',
+        'subtitle'    => 'UFC · DQAFQ',
+        'watermark'   => 'Grupo de Cromatografia',
         'is_lab'      => false,
     );
 
@@ -88,6 +90,8 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-labcroma-branco.svg';
         $context['logo_alt']    = 'Logo LabCroma';
         $context['title']       = 'LabCroma';
+        $context['subtitle']    = 'Laboratório de Cromatografia';
+        $context['watermark']   = 'LabCroma · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'labitech' ) ) {
         $context['theme']       = 'green';
@@ -95,6 +99,8 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-labitech-branco.svg';
         $context['logo_alt']    = 'Logo LabItech';
         $context['title']       = 'LabItech';
+        $context['subtitle']    = 'Tecnologias Renováveis';
+        $context['watermark']   = 'LabItech · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lanagua' ) ) {
         $context['theme']       = 'light-blue';
@@ -102,6 +108,8 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-lanagua-branco.svg';
         $context['logo_alt']    = 'Logo Lanagua';
         $context['title']       = 'Lanagua';
+        $context['subtitle']    = 'Análise de Água';
+        $context['watermark']   = 'Lanagua · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lat' ) ) {
         $context['theme']       = 'red';
@@ -109,6 +117,8 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-lat-branco.svg';
         $context['logo_alt']    = 'Logo LAT';
         $context['title']       = 'LAT';
+        $context['subtitle']    = 'Análise de Traços';
+        $context['watermark']   = 'LAT · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'labpoa' ) ) {
         $context['theme']       = 'dark-blue';
@@ -116,6 +126,8 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-labpoa-branco.svg';
         $context['logo_alt']    = 'Logo LabPOA';
         $context['title']       = '';
+        $context['subtitle']    = 'Processos Oxidativos Avançados';
+        $context['watermark']   = 'LabPOA · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lta' ) ) {
         $context['theme']       = 'teal';
@@ -123,11 +135,15 @@ function cromatografia_get_page_context() {
         $context['logo_footer'] = 'logotipo-lta-branco.png';
         $context['logo_alt']    = 'Logo LTA — Laboratório de Tecnologias Analíticas';
         $context['title']       = '';
+        $context['subtitle']    = 'Tecnologias Analíticas';
+        $context['watermark']   = 'LTA · UFC';
         $context['is_lab']      = true;
     } elseif ( is_page( 'noticias' ) || is_singular( 'post' ) ) {
-        $context['title'] = 'Notícias';
+        $context['title']     = 'Notícias';
+        $context['watermark'] = 'Divulgação Científica';
     } elseif ( is_page( 'equipe' ) ) {
-        $context['title'] = 'Equipe';
+        $context['title']     = 'Equipe';
+        $context['watermark'] = 'Pesquisadores · UFC';
     }
 
     return $context;

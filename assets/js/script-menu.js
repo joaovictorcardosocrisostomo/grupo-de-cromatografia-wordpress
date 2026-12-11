@@ -1,30 +1,10 @@
-/* Menu Mobile, Toggle Dark/Light, Busca em tempo real, Grid/Lista e Filtro de Notícias */
+/* Menu Mobile, Dropdowns, Filtros de Notícias/Equipe e Scroll UX */
 const headerEl = document.getElementById("header-div");
 const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
 const menuHeader = document.querySelector("#menuHeader");
-const themeToggleBtn = document.getElementById("theme-toggle");
 const backToTopBtn = document.querySelector(".devolta");
 
-/* --- 1. Alternância Dark / Light (padrão: dark, fiel à referência ArtCraft) --- */
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener("click", () => {
-    const root = document.documentElement;
-    const isLight = root.getAttribute("data-mode") === "light";
-    if (isLight) {
-      root.removeAttribute("data-mode");
-      try {
-        localStorage.setItem("cromatografia-mode", "dark");
-      } catch (e) {}
-    } else {
-      root.setAttribute("data-mode", "light");
-      try {
-        localStorage.setItem("cromatografia-mode", "light");
-      } catch (e) {}
-    }
-  });
-}
-
-/* --- 2. Menu Mobile e Dropdowns --- */
+/* --- 1. Menu Mobile e Dropdowns --- */
 function closeMobileMenu() {
   if (!menuHeader) return;
   menuHeader.classList.remove("mobile-menu-active");
@@ -52,7 +32,7 @@ if (mobileMenuBtn && menuHeader) {
         parentDropdown.classList.contains("dropdown-pai") &&
         parentDropdown.querySelector(".dropdown-gaveta");
 
-      if (isDropdownTrigger && window.innerWidth <= 960) {
+      if (isDropdownTrigger && window.innerWidth <= 1024) {
         e.preventDefault();
         const willOpen = !parentDropdown.classList.contains("dropdown-open");
         menuHeader
@@ -83,34 +63,7 @@ if (mobileMenuBtn && menuHeader) {
   });
 }
 
-/* --- 3. Busca & Alternância Grade/Lista na Suíte de Laboratórios --- */
-const labSearchInput = document.getElementById("lab-search");
-const labsGrid = document.getElementById("labs-suite-grid");
-
-if (labSearchInput && labsGrid) {
-  const labCards = labsGrid.querySelectorAll(".suite-cell");
-  labSearchInput.addEventListener("input", () => {
-    const q = labSearchInput.value.trim().toLowerCase();
-    labCards.forEach((card) => {
-      const hay = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
-      card.style.display = !q || hay.includes(q) ? "" : "none";
-    });
-  });
-}
-
-const viewButtons = document.querySelectorAll(".view-btn");
-if (viewButtons.length > 0 && labsGrid) {
-  viewButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      viewButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      const mode = btn.getAttribute("data-view");
-      labsGrid.classList.toggle("is-list-view", mode === "list");
-    });
-  });
-}
-
-/* --- 4. Filtro de Notícias por Ano + Busca --- */
+/* --- 2. Filtro de Notícias por Ano + Busca em tempo real --- */
 const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
 const newsSearchInput = document.getElementById("news-search");
 let currentYearFilter = "all";
@@ -157,22 +110,25 @@ if (newsSearchInput) {
   newsSearchInput.addEventListener("input", updateNewsVisibility);
 }
 
-/* --- 5. Busca em tempo real na Página de Equipe --- */
+/* --- 3. Busca em tempo real na Página de Equipe --- */
 const memberSearchInput = document.getElementById("member-search");
 if (memberSearchInput) {
-  const memberCells = document.querySelectorAll(".members-section .suite-cell");
+  const memberCards = document.querySelectorAll(".members-section .editorial-member-card");
   memberSearchInput.addEventListener("input", () => {
     const q = memberSearchInput.value.trim().toLowerCase();
-    memberCells.forEach((cell) => {
-      const hay = (cell.getAttribute("data-search") || "") + " " + cell.textContent.toLowerCase();
-      cell.style.display = !q || hay.includes(q) ? "" : "none";
+    memberCards.forEach((card) => {
+      const hay = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+      card.style.display = !q || hay.includes(q) ? "" : "none";
     });
   });
 }
 
-/* --- 6. Botão Voltar ao Topo e Altura do Header --- */
+/* --- 4. Estado de Scroll (Header & Botão Voltar ao Topo) --- */
 function handleScrollState() {
   const y = window.scrollY || window.pageYOffset;
+  if (headerEl) {
+    headerEl.classList.toggle("is-scrolled", y > 20);
+  }
   if (backToTopBtn) {
     backToTopBtn.classList.toggle("is-visible", y > 360);
   }
@@ -181,6 +137,7 @@ function handleScrollState() {
 window.addEventListener("scroll", handleScrollState, { passive: true });
 handleScrollState();
 
+/* --- 5. Compensação da altura do Header fixo --- */
 function updateHeaderHeight() {
   if (!headerEl) return;
   const h = headerEl.offsetHeight;

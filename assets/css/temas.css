@@ -1,148 +1,98 @@
-/* ==================== DESIGN SYSTEM TÉCNICO (REFERÊNCIA ARTCRAFT) ==================== */
-/* Dark mode padrão (#0d0e11 + bordas hairline 1px) + modo claro opcional via data-mode  */
+/* ==================== SISTEMA EDITORIAL UNIVERSITÁRIO (CURADORIA) ==================== */
+/* Tipografia serifada acadêmica + sans limpa + cor institucional por laboratório    */
 
 :root {
-  --font-display: "Space Grotesk", "Inter", -apple-system, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Superfícies Dark (padrão fiel à referência) */
-  --bg-page: #0d0e11;
-  --bg-surface: #111216;
-  --bg-elevated: #16181e;
-  --bg-hover: #1b1d25;
-  --bg-input: #0a0b0e;
+  /* Superfícies editoriais claras + faixas escuras de contraste */
+  --bg-page: #ffffff;
+  --bg-ivory: #faf9f7;
+  --bg-card-soft: #f5f4f2;
+  --bg-charcoal: #141517;
+  --bg-footer: #141517;
 
-  --border-hairline: #252730;
-  --border-strong: #363947;
+  --ink-primary: #1a1b1f;
+  --ink-secondary: #525560;
+  --ink-muted: #767a86;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
 
-  --text-primary: #f4f5f7;
-  --text-secondary: #a1a6b4;
-  --text-muted: #6c7180;
+  --border-light: #e6e4e0;
+  --border-dark: rgba(255, 255, 255, 0.14);
 
-  /* Botão principal invertido (branco puro com texto preto — assinatura ArtCraft) */
-  --cta-bg: #ffffff;
-  --cta-text: #0d0e11;
-  --cta-hover: #e5e7ec;
+  --radius: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
 
-  /* Tags de destaque / alerta */
-  --tag-amber-text: #e8b35a;
-  --tag-amber-border: rgba(232, 179, 90, 0.35);
-  --tag-amber-bg: rgba(232, 179, 90, 0.07);
+  --shadow-card: 0 10px 30px rgba(20, 22, 28, 0.06);
+  --shadow-overlap: 0 22px 48px rgba(20, 22, 28, 0.16);
 
-  /* Banner superior */
-  --banner-bg: #111926;
-  --banner-border: #25406b;
+  --container-max: 1200px;
 
-  /* Paleta por laboratório (usada também na grade da Home) */
-  --lab-croma: #f97316;
-  --lab-labpoa: #3b82f6;
-  --lab-lat: #ef4444;
-  --lab-lanagua: #38bdf8;
-  --lab-labitech: #22c55e;
-  --lab-lta: #2dd4bf;
-
-  --container-max: 1320px;
-  --radius: 2px;
+  /* Cores individuais para o mosaico da Home */
+  --lab-croma: #b33f12;
+  --lab-labpoa: #0e3a63;
+  --lab-lat: #8b1226;
+  --lab-lanagua: #0c5e8a;
+  --lab-labitech: #125e3b;
+  --lab-lta: #0f5261;
 }
 
-/* Modo Claro opcional (ativado pelo botão ☀ no topo) */
-:root[data-mode="light"] {
-  --bg-page: #f5f6f8;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f9fafb;
-  --bg-hover: #f1f3f6;
-  --bg-input: #ffffff;
+/* ===== PALETA INSTITUCIONAL POR LABORATÓRIO (contraste WCAG AAA com branco) ===== */
 
-  --border-hairline: #dcdfe6;
-  --border-strong: #b8becb;
-
-  --text-primary: #111318;
-  --text-secondary: #4a505e;
-  --text-muted: #767d8e;
-
-  --cta-bg: #111318;
-  --cta-text: #ffffff;
-  --cta-hover: #2a2e39;
-
-  --tag-amber-text: #9a5b08;
-  --tag-amber-border: rgba(154, 91, 8, 0.32);
-  --tag-amber-bg: rgba(217, 119, 6, 0.08);
-
-  --banner-bg: #eef4ff;
-  --banner-border: #bfd4fa;
-}
-
-/* ===== ACENTOS POR LABORATÓRIO (data-theme="") ===== */
-
-/* TEMA 1: LANAGUA */
-:root[data-theme="light-blue"] {
-  --primary: #38bdf8;
-  --primary-soft: rgba(56, 189, 248, 0.14);
-  --primary-border: rgba(56, 189, 248, 0.38);
-}
-:root[data-theme="light-blue"][data-mode="light"] {
-  --primary: #0284c7;
-  --primary-soft: rgba(2, 132, 199, 0.1);
-  --primary-border: rgba(2, 132, 199, 0.35);
-}
-
-/* TEMA 2: LABPOA / GERAL */
+/* HOME & LABPOA — Azul Marinho Acadêmico */
 :root[data-theme="dark-blue"] {
-  --primary: #3b82f6;
-  --primary-soft: rgba(59, 130, 246, 0.14);
-  --primary-border: rgba(59, 130, 246, 0.4);
-}
-:root[data-theme="dark-blue"][data-mode="light"] {
-  --primary: #1d4ed8;
-  --primary-soft: rgba(29, 78, 216, 0.1);
-  --primary-border: rgba(29, 78, 216, 0.35);
+  --brand: #0e3a63;
+  --brand-dark: #082745;
+  --brand-soft: #eef4fa;
+  --brand-accent: #1d6fa5;
+  --brand-light: #93c5fd;
 }
 
-/* TEMA 3: LABITECH */
-:root[data-theme="green"] {
-  --primary: #22c55e;
-  --primary-soft: rgba(34, 197, 94, 0.14);
-  --primary-border: rgba(34, 197, 94, 0.38);
-}
-:root[data-theme="green"][data-mode="light"] {
-  --primary: #15803d;
-  --primary-soft: rgba(21, 128, 61, 0.1);
-  --primary-border: rgba(21, 128, 61, 0.35);
-}
-
-/* TEMA 4: LAT */
-:root[data-theme="red"] {
-  --primary: #ef4444;
-  --primary-soft: rgba(239, 68, 68, 0.14);
-  --primary-border: rgba(239, 68, 68, 0.38);
-}
-:root[data-theme="red"][data-mode="light"] {
-  --primary: #dc2626;
-  --primary-soft: rgba(220, 38, 38, 0.1);
-  --primary-border: rgba(220, 38, 38, 0.35);
-}
-
-/* TEMA 5: LABCROMA */
+/* LABCROMA — Terracota / Laranja Queimado */
 :root[data-theme="orange"] {
-  --primary: #f97316;
-  --primary-soft: rgba(249, 115, 22, 0.14);
-  --primary-border: rgba(249, 115, 22, 0.38);
-}
-:root[data-theme="orange"][data-mode="light"] {
-  --primary: #ea580c;
-  --primary-soft: rgba(234, 88, 12, 0.1);
-  --primary-border: rgba(234, 88, 12, 0.35);
+  --brand: #b33f12;
+  --brand-dark: #8c2e0b;
+  --brand-soft: #fdf3ee;
+  --brand-accent: #d95b26;
+  --brand-light: #fdba74;
 }
 
-/* TEMA 6: LTA */
-:root[data-theme="teal"] {
-  --primary: #2dd4bf;
-  --primary-soft: rgba(45, 212, 191, 0.14);
-  --primary-border: rgba(45, 212, 191, 0.38);
+/* LAT — Carmesim Universitário */
+:root[data-theme="red"] {
+  --brand: #8b1226;
+  --brand-dark: #680c1b;
+  --brand-soft: #fbf0f2;
+  --brand-accent: #b81d38;
+  --brand-light: #fda4af;
 }
-:root[data-theme="teal"][data-mode="light"] {
-  --primary: #0f766e;
-  --primary-soft: rgba(15, 118, 110, 0.1);
-  --primary-border: rgba(15, 118, 110, 0.35);
+
+/* LANAGUA — Azul Oceano Profundo */
+:root[data-theme="light-blue"] {
+  --brand: #0c5e8a;
+  --brand-dark: #084466;
+  --brand-soft: #edf7fc;
+  --brand-accent: #1485bd;
+  --brand-light: #7dd3fc;
+}
+
+/* LABITECH — Verde Esmeralda Acadêmico */
+:root[data-theme="green"] {
+  --brand: #125e3b;
+  --brand-dark: #0c452b;
+  --brand-soft: #eef8f2;
+  --brand-accent: #1b8755;
+  --brand-light: #6ee7b7;
+}
+
+/* LTA — Azul-Petróleo / Teal LTA */
+:root[data-theme="teal"] {
+  --brand: #0f5261;
+  --brand-dark: #0a3b47;
+  --brand-soft: #ecf6f8;
+  --brand-accent: #188091;
+  --brand-light: #5eead4;
 }

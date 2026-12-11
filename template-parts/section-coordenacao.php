@@ -18,57 +18,61 @@ $defaults = array(
 
 $coord = wp_parse_args( is_array( $args ) ? $args : array(), $defaults );
 ?>
-    <section id="coordenacao" class="suite-section">
-      <div class="toolbar-row">
-        <div class="toolbar-left">
-          <span class="toolbar-title">COORDENAÇÃO</span>
-        </div>
-        <div class="toolbar-right">
-          <a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>" class="btn-ghost btn-compact">VER TODA A EQUIPE ↗</a>
-        </div>
-      </div>
+    <!-- Coordenação Editorial Assimétrica com Barra Geométrica (Referência: Buriver) -->
+    <section id="coordenacao" class="section-editorial section-ivory">
+      <div class="site-container">
+        <div class="coord-buriver-grid">
+          <div class="coord-buriver-left">
+            <span class="eyebrow-label">Coordenação</span>
 
-      <div id="coordenador" class="coord-frame">
-        <div class="cell-meta-bar">
-          <span class="mono-code">COORDENADOR RESPONSÁVEL · DQAFQ / UFC</span>
-          <div class="coord-meta-links">
-            <?php if ( ! empty( $coord['email'] ) ) : ?>
-              <a class="mono-link" href="mailto:<?php echo esc_attr( $coord['email'] ); ?>"><?php echo esc_html( strtoupper( $coord['email'] ) ); ?></a>
-            <?php endif; ?>
-            <?php if ( ! empty( $coord['lattes'] ) ) : ?>
-              <a class="mono-link" href="<?php echo esc_url( $coord['lattes'] ); ?>" target="_blank" rel="noopener noreferrer">LATTES ↗</a>
-            <?php endif; ?>
-            <?php if ( ! empty( $coord['orcid'] ) ) : ?>
-              <a class="mono-link" href="<?php echo esc_url( $coord['orcid'] ); ?>" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
-            <?php endif; ?>
-            <?php if ( ! empty( $coord['researchgate'] ) ) : ?>
-              <a class="mono-link" href="<?php echo esc_url( $coord['researchgate'] ); ?>" target="_blank" rel="noopener noreferrer">RESEARCHGATE ↗</a>
-            <?php endif; ?>
-          </div>
-        </div>
+            <blockquote class="coord-quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <?php echo esc_html( $coord['role'] ); ?>
+            </blockquote>
 
-        <div class="coord-body">
-          <div id="perfil-img" class="coord-photo">
-            <img
-              src="<?php echo esc_url( $theme_uri . '/assets/img/members/' . $coord['photo'] ); ?>"
-              alt="<?php echo esc_attr( 'Foto de ' . $coord['name'] ); ?>"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="coord-info">
-            <div class="suite-title-line">
+            <div class="coord-accent-block">
               <h3><?php echo esc_html( $coord['name'] ); ?></h3>
-              <span class="micro-badge">PROFESSOR · UFC</span>
-            </div>
-            <p class="coord-role"><?php echo esc_html( $coord['role'] ); ?></p>
-            <p class="coord-bio"><?php echo esc_html( $coord['bio'] ); ?></p>
+              <p class="coord-bio"><?php echo esc_html( $coord['bio'] ); ?></p>
 
-            <div class="coord-actions">
-              <a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>" class="btn-solid btn-compact">CONHECER MEMBROS E ALUMNI</a>
-              <?php if ( ! empty( $coord['lattes'] ) ) : ?>
-                <a href="<?php echo esc_url( $coord['lattes'] ); ?>" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-compact">CURRÍCULO LATTES ↗</a>
-              <?php endif; ?>
+              <div class="coord-links-row">
+                <?php if ( ! empty( $coord['email'] ) ) : ?>
+                  <a href="mailto:<?php echo esc_attr( $coord['email'] ); ?>" class="coord-link-item">
+                    <?php echo esc_html( $coord['email'] ); ?>
+                  </a>
+                <?php endif; ?>
+                <?php if ( ! empty( $coord['lattes'] ) ) : ?>
+                  <a href="<?php echo esc_url( $coord['lattes'] ); ?>" target="_blank" rel="noopener noreferrer" class="coord-link-item">
+                    Currículo Lattes ↗
+                  </a>
+                <?php endif; ?>
+                <?php if ( ! empty( $coord['orcid'] ) ) : ?>
+                  <a href="<?php echo esc_url( $coord['orcid'] ); ?>" target="_blank" rel="noopener noreferrer" class="coord-link-item">
+                    ORCID ↗
+                  </a>
+                <?php endif; ?>
+                <?php if ( ! empty( $coord['researchgate'] ) ) : ?>
+                  <a href="<?php echo esc_url( $coord['researchgate'] ); ?>" target="_blank" rel="noopener noreferrer" class="coord-link-item">
+                    ResearchGate ↗
+                  </a>
+                <?php endif; ?>
+              </div>
+            </div>
+
+            <a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>" class="square-arrow-link">
+              <span class="square-arrow-box" aria-hidden="true">→</span>
+              <span>Conhecer toda a equipe</span>
+            </a>
+          </div>
+
+          <div class="coord-buriver-right">
+            <div class="coord-portrait-frame" id="perfil-img">
+              <span class="coord-bar-top" aria-hidden="true"></span>
+              <span class="coord-bar-side" aria-hidden="true"></span>
+              <img
+                src="<?php echo esc_url( $theme_uri . '/assets/img/members/' . $coord['photo'] ); ?>"
+                alt="<?php echo esc_attr( 'Foto de ' . $coord['name'] ); ?>"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>

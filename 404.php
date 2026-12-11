@@ -1,28 +1,20 @@
 <?php get_header(); ?>
 
-  <main class="shell-main">
-    <div class="shell-container">
-      <section class="suite-section">
-        <div class="article-frame error-404-frame">
-          <div class="cell-meta-bar">
-            <span class="mono-code">STATUS · HTTP 404</span>
-            <span class="mono-code-accent">NÃO ENCONTRADO</span>
-          </div>
-
-          <div class="error-404-body">
-            <p class="error-404-code" aria-hidden="true">404</p>
-            <h1 class="noticia-aberta-titulo">Página não encontrada</h1>
-            <p class="error-404-text">
-              O endereço acessado não existe ou foi movido. Utilize o menu superior ou volte para a página inicial.
-            </p>
-            <div class="error-404-actions">
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-solid">VOLTAR AO INÍCIO</a>
-              <a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>" class="btn-ghost">VER NOTÍCIAS</a>
-            </div>
-          </div>
+  <main>
+    <section class="editorial-article-wrap error-404-wrap">
+      <div class="editorial-reading-container error-404-center">
+        <span class="eyebrow-label">Erro 404</span>
+        <p class="error-404-serif" aria-hidden="true">404</p>
+        <h1 class="editorial-article-title">Página não encontrada</h1>
+        <p class="editorial-page-lead">
+          O endereço acessado não existe ou foi movido. Utilize o menu superior ou volte para a página inicial.
+        </p>
+        <div class="error-404-actions">
+          <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-brand">Voltar ao Início →</a>
+          <a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>" class="btn-brand-outline">Ver Notícias</a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
 <?php get_footer(); ?>

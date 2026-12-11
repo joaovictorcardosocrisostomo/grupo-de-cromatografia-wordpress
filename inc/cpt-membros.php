@@ -170,49 +170,50 @@ function cromatografia_renderizar_membros( $slug_cargo, $tipo_card = 'member-car
             $rg         = get_post_meta( get_the_ID(), 'link_researchgate', true );
             $search_str = mb_strtolower( $nome . ' ' . $descricao . ' ' . $slug_cargo );
             ?>
-            <<?php echo $tag_wrapper; ?> class="suite-cell <?php echo esc_attr( $tipo_card ); ?>" data-search="<?php echo esc_attr( $search_str ); ?>">
-                <div class="cell-meta-bar">
-                    <span class="mono-code"><?php echo esc_html( strtoupper( str_replace( '-', ' ', $slug_cargo ) ) ); ?></span>
-                    <div class="member-inline-links">
-                        <?php if ( ! empty( $lattes ) ) : ?>
-                            <a class="mono-link" title="Currículo Lattes" aria-label="<?php echo esc_attr( sprintf( 'Currículo Lattes de %s', $nome ) ); ?>" href="<?php echo esc_url( $lattes ); ?>" target="_blank" rel="noopener noreferrer">LATTES ↗</a>
-                        <?php endif; ?>
-                        <?php if ( ! empty( $orcid ) ) : ?>
-                            <a class="mono-link" title="ORCID" aria-label="<?php echo esc_attr( sprintf( 'Perfil ORCID de %s', $nome ) ); ?>" href="<?php echo esc_url( $orcid ); ?>" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
-                        <?php endif; ?>
-                        <?php if ( ! empty( $rg ) ) : ?>
-                            <a class="mono-link" title="ResearchGate" aria-label="<?php echo esc_attr( sprintf( 'Perfil de %s no ResearchGate', $nome ) ); ?>" href="<?php echo esc_url( $rg ); ?>" target="_blank" rel="noopener noreferrer">RG ↗</a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-                <div class="member-cell-body">
-                    <div class="member-photo">
-                        <?php
-                        if ( has_post_thumbnail() ) {
-                            the_post_thumbnail(
-                                'medium',
-                                array(
-                                    'loading' => 'lazy',
-                                    'alt'     => sprintf( 'Foto de %s', $nome ),
-                                )
-                            );
-                        } else {
-                            $partes   = preg_split( '/\s+/', trim( $nome ) );
-                            $iniciais = '';
-                            if ( ! empty( $partes[0] ) ) {
-                                $iniciais .= mb_strtoupper( mb_substr( $partes[0], 0, 1 ) );
-                            }
-                            if ( count( $partes ) > 1 ) {
-                                $iniciais .= mb_strtoupper( mb_substr( end( $partes ), 0, 1 ) );
-                            }
-                            echo '<span class="member-initials" aria-hidden="true">' . esc_html( $iniciais ) . '</span>';
+            <<?php echo $tag_wrapper; ?> class="editorial-member-card <?php echo esc_attr( $tipo_card ); ?>" data-search="<?php echo esc_attr( $search_str ); ?>">
+                <div class="member-photo">
+                    <?php
+                    if ( has_post_thumbnail() ) {
+                        the_post_thumbnail(
+                            'medium',
+                            array(
+                                'loading' => 'lazy',
+                                'alt'     => sprintf( 'Foto de %s', $nome ),
+                            )
+                        );
+                    } else {
+                        $partes   = preg_split( '/\s+/', trim( $nome ) );
+                        $iniciais = '';
+                        if ( ! empty( $partes[0] ) ) {
+                            $iniciais .= mb_strtoupper( mb_substr( $partes[0], 0, 1 ) );
                         }
-                        ?>
-                    </div>
-                    <div class="member-info">
-                        <h3 class="member-name"><?php echo esc_html( $nome ); ?></h3>
+                        if ( count( $partes ) > 1 ) {
+                            $iniciais .= mb_strtoupper( mb_substr( end( $partes ), 0, 1 ) );
+                        }
+                        echo '<span class="member-initials" aria-hidden="true">' . esc_html( $iniciais ) . '</span>';
+                    }
+                    ?>
+                </div>
+
+                <div class="member-info">
+                    <h3 class="member-name"><?php echo esc_html( $nome ); ?></h3>
+                    <?php if ( ! empty( $descricao ) ) : ?>
                         <div class="member-description"><?php echo esc_html( $descricao ); ?></div>
-                    </div>
+                    <?php endif; ?>
+
+                    <?php if ( ! empty( $lattes ) || ! empty( $orcid ) || ! empty( $rg ) ) : ?>
+                        <div class="member-editorial-links">
+                            <?php if ( ! empty( $lattes ) ) : ?>
+                                <a title="Currículo Lattes" aria-label="<?php echo esc_attr( sprintf( 'Currículo Lattes de %s', $nome ) ); ?>" href="<?php echo esc_url( $lattes ); ?>" target="_blank" rel="noopener noreferrer">Lattes ↗</a>
+                            <?php endif; ?>
+                            <?php if ( ! empty( $orcid ) ) : ?>
+                                <a title="ORCID" aria-label="<?php echo esc_attr( sprintf( 'Perfil ORCID de %s', $nome ) ); ?>" href="<?php echo esc_url( $orcid ); ?>" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+                            <?php endif; ?>
+                            <?php if ( ! empty( $rg ) ) : ?>
+                                <a title="ResearchGate" aria-label="<?php echo esc_attr( sprintf( 'Perfil de %s no ResearchGate', $nome ) ); ?>" href="<?php echo esc_url( $rg ); ?>" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </<?php echo $tag_wrapper; ?>>
             <?php
