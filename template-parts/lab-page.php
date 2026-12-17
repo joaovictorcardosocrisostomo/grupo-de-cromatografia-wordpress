@@ -17,7 +17,7 @@ $research_texts   = $lab['research_paragraphs'] ?? array();
 $highlights       = $lab['highlights'] ?? array();
 
 $equipments   = cromatografia_get_equipamentos( $lab_slug, $lab['equipments'] ?? array() );
-$publications = cromatografia_get_publicacoes( $lab_slug, $lab['publications'] ?? array() );
+$publications = cromatografia_get_publicacoes( $lab_slug, $lab['publications'] ?? array(), 4 );
 
 $allowed_inline_html = array(
     'strong' => array(),
@@ -175,6 +175,15 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
                 </li>
               <?php endforeach; ?>
             </ul>
+            <div class="contrast-card-footer">
+              <a
+                href="<?php echo esc_url( add_query_arg( 'lab', $lab_slug, home_url( '/publicacoes' ) ) ); ?>"
+                class="square-arrow-link square-arrow-link-sm"
+              >
+                <span class="square-arrow-box" aria-hidden="true">→</span>
+                <span>Ver todas as publicações</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

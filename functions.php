@@ -141,6 +141,9 @@ function cromatografia_get_page_context() {
     } elseif ( is_page( 'noticias' ) || is_singular( 'post' ) ) {
         $context['title']     = 'Notícias';
         $context['watermark'] = 'Divulgação Científica';
+    } elseif ( is_page( 'publicacoes' ) ) {
+        $context['title']     = 'Publicações';
+        $context['watermark'] = 'Produção Científica';
     } elseif ( is_page( 'equipe' ) ) {
         $context['title']     = 'Equipe';
         $context['watermark'] = 'Pesquisadores · UFC';

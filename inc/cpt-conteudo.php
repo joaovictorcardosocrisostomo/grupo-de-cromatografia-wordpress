@@ -455,19 +455,36 @@ function cromatografia_get_livros( $fallback = array() ) {
 }
 
 /**
+ * Retorna o mapa ordenado de slugs da taxonomia 'laboratorio' para nomes de exibição.
+ */
+function cromatografia_get_labs_map() {
+    return array(
+        'geral'    => 'Geral',
+        'croma'    => 'LabCroma',
+        'labpoa'   => 'LabPOA',
+        'lat'      => 'LAT',
+        'lanagua'  => 'Lanagua',
+        'labitech' => 'LabItech',
+        'lta'      => 'LTA',
+    );
+}
+
+/**
  * Retorna publicações cadastradas no CPT 'publicacao' para um laboratório (ou 'geral'),
  * ordenadas do ano mais recente para o mais antigo, ou o array de fallback.
  */
-function cromatografia_get_publicacoes( $lab_slug, $fallback = array() ) {
+function cromatografia_get_publicacoes( $lab_slug, $fallback = array(), $limit = 0 ) {
+    $limit = (int) $limit;
+
     if ( empty( $lab_slug ) ) {
-        return $fallback;
+        return $limit > 0 ? array_slice( $fallback, 0, $limit ) : $fallback;
     }
 
     $query = new WP_Query(
         array(
             'post_type'      => 'publicacao',
             'post_status'    => 'publish',
-            'posts_per_page' => 50,
+            'posts_per_page' => $limit > 0 ? $limit : -1,
             'meta_key'       => 'publicacao_ano',
             'orderby'        => array(
                 'meta_value_num' => 'DESC',
@@ -485,7 +502,7 @@ function cromatografia_get_publicacoes( $lab_slug, $fallback = array() ) {
     );
 
     if ( ! $query->have_posts() ) {
-        return $fallback;
+        return $limit > 0 ? array_slice( $fallback, 0, $limit ) : $fallback;
     }
 
     $itens = array();
@@ -499,6 +516,289 @@ function cromatografia_get_publicacoes( $lab_slug, $fallback = array() ) {
         );
     }
     wp_reset_postdata();
+
+    return $itens;
+}
+
+/**
+ * Retorna a lista consolidada de publicações padrão de todos os laboratórios e do grupo.
+ */
+function cromatografia_get_fallback_publicacoes_consolidadas() {
+    $itens = array(
+        // Geral (Home) + LAT compartilhada (2025)
+        array(
+            'year'  => '2025',
+            'type'  => 'Tese',
+            'title' => 'Emissões veiculares: uma abordagem rápida e eficiente para a determinação de H2, CO, CH4 e CO2 por GC-BID e de BTEX por SPME-GC-BID',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/79780',
+            'labs'  => array( 'geral', 'lat' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'The impact of chronic and acute problems on sea turtles: The consequences of the oil spill and ingestion of anthropogenic debris on the tropical semi-arid coast of Ceará, Brazil',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/77466',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Climatic regionalization and rainfed agricultural production in the state of Maranhão, Brazil',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/74377',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2022',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'A physical study to explain response differences between the BID and FID detectors for PAHs and pesticides',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/69386',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2021',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Integrated UPLC-HRMS, chemometric tools, and metabolomic analysis of forage palm (Opuntia spp. and Nopalea spp.) to define biomarkers associated with non-susceptibility to Carmine Cochineal (Dactylopius opuntiae)',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/69388',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2020',
+            'type'  => 'Livro',
+            'title' => 'Adsorção: aspectos teóricos e aplicações ambientais',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/10267',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2019',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Zinc ferrite nanoparticles via coprecipitation modified method: glycerol as structure directing and stabilizing agent',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/66846',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2018',
+            'type'  => 'Artigo de Evento',
+            'title' => 'Remoção de metais tóxicos através dos resíduos de cinzas de lodo de fossa séptica',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/54740',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2017',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Strategy for correction of matrix effect on the determination of pesticides in water bodies using SPME-GC-FID',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/61477',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2016',
+            'type'  => 'Artigo de Evento',
+            'title' => 'Desenvolvimento e validação de metodologia para determinação de interferentes endócrinos em águas superficiais',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/54095',
+            'labs'  => array( 'geral' ),
+        ),
+        array(
+            'year'  => '2015',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Carbonyl compounds from urban activities and their associated cancer risks: The influence of seasonality on air quality (Fortaleza-Ce, Brazil)',
+            'url'   => 'https://repositorio.ufc.br/handle/riufc/72049',
+            'labs'  => array( 'geral' ),
+        ),
+        // LabCroma
+        array(
+            'year'  => '2025',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Metodologia cromatográfica para análise de compostos emergentes em matrizes ambientais',
+            'url'   => '',
+            'labs'  => array( 'croma' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Desenvolvimento de novo método HPLC-MS para análise de produtos naturais',
+            'url'   => '',
+            'labs'  => array( 'croma' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Validação de método cromatográfico conforme protocolos internacionais',
+            'url'   => '',
+            'labs'  => array( 'croma' ),
+        ),
+        // LabPOA
+        array(
+            'year'  => '2025',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Role of electrode material and current type in the electrochemical conversion of WWTP effluent into carbon-free hydrogen',
+            'url'   => 'https://doi.org/10.1016/j.ijhydene.2025.151668',
+            'labs'  => array( 'labpoa' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Electrocoagulation cell for the production of hydrogen without carbon emission and simultaneous treatment of textile wastewater',
+            'url'   => 'https://doi.org/10.1016/j.ijhydene.2024.03.310',
+            'labs'  => array( 'labpoa' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Evaluation of the toxicity of textile effluent treated by electrocoagulation',
+            'url'   => 'https://doi.org/10.2166/wpt.2023.049',
+            'labs'  => array( 'labpoa' ),
+        ),
+        array(
+            'year'  => '2021',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Electrocoagulation/oxidation/flotation by direct pulsed current applied to the removal of antibiotics from Brazilian WWTP effluents',
+            'url'   => 'https://doi.org/10.1016/j.electacta.2021.138499',
+            'labs'  => array( 'labpoa' ),
+        ),
+        array(
+            'year'  => '2020',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Removal of natural organic matter from aqueous solutions using electrocoagulation pulsed current',
+            'url'   => 'https://doi.org/10.2166/wst.2020.323',
+            'labs'  => array( 'labpoa' ),
+        ),
+        // LAT
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Análise de BTEX em amostras ambientais por SPME-GC-BID',
+            'url'   => '',
+            'labs'  => array( 'lat' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Monitoramento de qualidade do ar: detecção de contaminantes traços',
+            'url'   => '',
+            'labs'  => array( 'lat' ),
+        ),
+        // Lanagua
+        array(
+            'year'  => '2025',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Metodologia HPLC para monitoramento de qualidade de água potável',
+            'url'   => '',
+            'labs'  => array( 'lanagua' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Determinação de pesticidas em amostras de água por GC-FID',
+            'url'   => '',
+            'labs'  => array( 'lanagua' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Análise de traços de poluentes emergentes em águas superficiais',
+            'url'   => '',
+            'labs'  => array( 'lanagua' ),
+        ),
+        // LabItech
+        array(
+            'year'  => '2025',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Células eletroquímicas para produção sustentável de hidrogênio',
+            'url'   => '',
+            'labs'  => array( 'labitech' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Reatores integrados: combinando biotecnologia e eletroquímica',
+            'url'   => '',
+            'labs'  => array( 'labitech' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Avaliação de sistemas de monitoramento para processos eletroquímicos',
+            'url'   => '',
+            'labs'  => array( 'labitech' ),
+        ),
+        // LTA
+        array(
+            'year'  => '2025',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Desenvolvimento de tecnologias analíticas para detecção de contaminantes em matrizes ambientais',
+            'url'   => '',
+            'labs'  => array( 'lta' ),
+        ),
+        array(
+            'year'  => '2024',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Estratégias sustentáveis de preparo de amostras aplicadas à química analítica ambiental',
+            'url'   => '',
+            'labs'  => array( 'lta' ),
+        ),
+        array(
+            'year'  => '2023',
+            'type'  => 'Artigo de Periódico',
+            'title' => 'Validação de metodologias cromatográficas de alta precisão para monitoramento de compostos orgânicos',
+            'url'   => '',
+            'labs'  => array( 'lta' ),
+        ),
+    );
+
+    usort(
+        $itens,
+        function ( $a, $b ) {
+            return (int) $b['year'] <=> (int) $a['year'];
+        }
+    );
+
+    return $itens;
+}
+
+/**
+ * Retorna todas as publicações cadastradas no CPT 'publicacao' (com seus laboratórios),
+ * ordenadas do ano mais recente para o mais antigo, ou a lista consolidada de fallback.
+ */
+function cromatografia_get_todas_publicacoes() {
+    $query = new WP_Query(
+        array(
+            'post_type'      => 'publicacao',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+            'no_found_rows'  => true,
+        )
+    );
+
+    if ( ! $query->have_posts() ) {
+        return cromatografia_get_fallback_publicacoes_consolidadas();
+    }
+
+    $itens = array();
+    while ( $query->have_posts() ) {
+        $query->the_post();
+        $post_id = get_the_ID();
+        $labs    = wp_get_post_terms( $post_id, 'laboratorio', array( 'fields' => 'slugs' ) );
+        if ( is_wp_error( $labs ) || empty( $labs ) ) {
+            $labs = array( 'geral' );
+        }
+
+        $itens[] = array(
+            'year'  => get_post_meta( $post_id, 'publicacao_ano', true ) ?: get_the_date( 'Y' ),
+            'type'  => get_post_meta( $post_id, 'publicacao_tipo', true ) ?: 'Artigo de Periódico',
+            'title' => get_the_title(),
+            'url'   => get_post_meta( $post_id, 'publicacao_url', true ) ?: '',
+            'labs'  => array_values( $labs ),
+        );
+    }
+    wp_reset_postdata();
+
+    usort(
+        $itens,
+        function ( $a, $b ) {
+            return (int) $b['year'] <=> (int) $a['year'];
+        }
+    );
 
     return $itens;
 }

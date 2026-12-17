@@ -103,8 +103,8 @@ $footer_news = new WP_Query(
             <ul class="footer-nav-list">
               <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Início</a></li>
               <li><a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>">Notícias</a></li>
+              <li><a href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>">Publicações</a></li>
               <li><a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>">Equipe e Alumni</a></li>
-              <li><a href="<?php echo esc_url( home_url( '/#timeline' ) ); ?>">Publicações</a></li>
               <li><a href="<?php echo esc_url( home_url( '/#publicacoes' ) ); ?>">Biblioteca de Livros</a></li>
               <li><a href="https://repositorio.ufc.br/" target="_blank" rel="noopener noreferrer">Repositório UFC ↗</a></li>
             </ul>

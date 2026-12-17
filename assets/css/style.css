@@ -1063,6 +1063,42 @@ input:focus-visible {
   text-decoration: underline;
 }
 
+.contrast-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contrast-secondary-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.contrast-secondary-link:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.contrast-empty-note {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.contrast-card-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.contrast-card-soft .contrast-card-footer .square-arrow-link:hover {
+  text-decoration: none;
+}
+
 .contrast-highlights-list strong {
   font-size: 0.95rem;
   font-weight: 600;
@@ -1454,8 +1490,162 @@ input:focus-visible {
 
 .noticia-card[data-hidden="true"],
 .noticias-content[data-hidden="true"],
-.noticia-year-section[data-hidden="true"] {
+.noticia-year-section[data-hidden="true"],
+.pub-archive-item[data-hidden="true"],
+.pub-year-group[data-hidden="true"],
+.pub-year-section[data-hidden="true"] {
   display: none;
+}
+
+/* Publicações (Arquivo Completo) */
+.pub-repo-inline-link {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.pub-repo-inline-link:hover {
+  text-decoration: underline;
+}
+
+.pub-toolbar {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pub-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.pub-filter-label {
+  min-width: 92px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pub-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.pub-results-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pub-archive-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pub-archive-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pub-archive-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.pub-archive-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pub-archive-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.pub-type-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.pub-lab-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pub-archive-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.pub-archive-title a {
+  text-decoration: none;
+}
+
+.pub-archive-title a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.pub-archive-action {
+  flex-shrink: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background: var(--bg-ivory);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.pub-archive-action:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
 }
 
 /* Equipe */
@@ -2070,6 +2260,20 @@ input:focus-visible {
 
   .editorial-member-card {
     flex-direction: column;
+  }
+
+  .pub-filter-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pub-archive-item {
+    flex-direction: column;
+    padding: 1.1rem;
+  }
+
+  .pub-archive-action {
+    align-self: flex-start;
   }
 }
 

@@ -360,7 +360,7 @@ $theme_uri = get_template_directory_uri();
             'url'   => 'https://repositorio.ufc.br/handle/riufc/72049',
         ),
     );
-    $publicacoes_home = cromatografia_get_publicacoes( 'geral', $fallback_publicacoes_home );
+    $publicacoes_home = cromatografia_get_publicacoes( 'geral', $fallback_publicacoes_home, 6 );
     $split_index      = (int) ceil( count( $publicacoes_home ) / 2 );
     $pubs_recentes    = array_slice( $publicacoes_home, 0, $split_index );
     $pubs_acervo      = array_slice( $publicacoes_home, $split_index );
@@ -374,14 +374,22 @@ $theme_uri = get_template_directory_uri();
             <p>
               Artigos em periódicos internacionais, teses, livros e trabalhos apresentados em eventos sobre cromatografia, monitoramento ambiental e tratamento de efluentes.
             </p>
-            <a
-              href="https://repositorio.ufc.br/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-brand"
-            >
-              Repositório UFC <span aria-hidden="true">↗</span>
-            </a>
+            <div class="contrast-actions">
+              <a
+                href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>"
+                class="btn-brand"
+              >
+                Ver todas as publicações <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="https://repositorio.ufc.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contrast-secondary-link"
+              >
+                Repositório Institucional UFC <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
           <div class="contrast-card contrast-card-solid">
@@ -408,24 +416,36 @@ $theme_uri = get_template_directory_uri();
 
           <div class="contrast-card contrast-card-soft">
             <h3>Acervo Selecionado</h3>
-            <ul class="contrast-pub-list">
-              <?php foreach ( $pubs_acervo as $pub ) : ?>
-                <li>
-                  <div class="contrast-pub-meta">
-                    <span><?php echo esc_html( $pub['year'] ); ?></span>
-                    <span>·</span>
-                    <span><?php echo esc_html( $pub['type'] ); ?></span>
-                  </div>
-                  <?php if ( ! empty( $pub['url'] ) ) : ?>
-                    <a href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-                      <?php echo esc_html( $pub['title'] ); ?> ↗
-                    </a>
-                  <?php else : ?>
-                    <span><?php echo esc_html( $pub['title'] ); ?></span>
-                  <?php endif; ?>
-                </li>
-              <?php endforeach; ?>
-            </ul>
+            <?php if ( ! empty( $pubs_acervo ) ) : ?>
+              <ul class="contrast-pub-list">
+                <?php foreach ( $pubs_acervo as $pub ) : ?>
+                  <li>
+                    <div class="contrast-pub-meta">
+                      <span><?php echo esc_html( $pub['year'] ); ?></span>
+                      <span>·</span>
+                      <span><?php echo esc_html( $pub['type'] ); ?></span>
+                    </div>
+                    <?php if ( ! empty( $pub['url'] ) ) : ?>
+                      <a href="<?php echo esc_url( $pub['url'] ); ?>" target="_blank" rel="noopener noreferrer">
+                        <?php echo esc_html( $pub['title'] ); ?> ↗
+                      </a>
+                    <?php else : ?>
+                      <span><?php echo esc_html( $pub['title'] ); ?></span>
+                    <?php endif; ?>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php else : ?>
+              <p class="contrast-empty-note">
+                Explore o histórico completo de artigos, teses, dissertações e capítulos publicados pelo grupo e pelos seis laboratórios.
+              </p>
+              <div class="contrast-card-footer">
+                <a href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>" class="square-arrow-link square-arrow-link-sm">
+                  <span class="square-arrow-box" aria-hidden="true">→</span>
+                  <span>Explorar acervo completo</span>
+                </a>
+              </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>

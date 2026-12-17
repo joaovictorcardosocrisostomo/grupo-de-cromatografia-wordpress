@@ -46,7 +46,7 @@ $brand_uri = get_template_directory_uri() . '/assets/img/brand/';
                 </li>
 
                 <li><a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>" class="<?php echo ( is_page( 'noticias' ) || is_singular( 'post' ) ) ? 'is-active' : ''; ?>">Notícias</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#timeline' ) ); ?>">Publicações</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>" class="<?php echo is_page( 'publicacoes' ) ? 'is-active' : ''; ?>">Publicações</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>" class="<?php echo is_page( 'equipe' ) ? 'is-active' : ''; ?>">Equipe</a></li>
               </ul>
               <?php

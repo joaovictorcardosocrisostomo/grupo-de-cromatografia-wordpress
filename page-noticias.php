@@ -8,7 +8,7 @@
             array(
                 'post_type'      => 'post',
                 'post_status'    => 'publish',
-                'posts_per_page' => 100,
+                'posts_per_page' => -1,
                 'no_found_rows'  => true,
             )
         );

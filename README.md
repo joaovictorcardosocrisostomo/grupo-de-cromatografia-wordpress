@@ -19,7 +19,7 @@ Tema customizado para o site do **Grupo de Cromatografia da Universidade Federal
 ├── functions.php           # Enqueue condicional, cache busting e helpers de contexto
 ├── header.php / footer.php # Cabeçalho/rodapé adaptativos por laboratório
 ├── front-page.php          # Landing page principal
-├── page-*.php              # Templates específicos (croma, labpoa, lat, lanagua, labitech, lta, noticias, equipe)
+├── page-*.php              # Templates específicos (croma, labpoa, lat, lanagua, labitech, lta, noticias, publicacoes, equipe)
 ├── single.php              # Post individual de notícia
 ├── page.php / 404.php / index.php
 └── tools/                  # Scripts auxiliares de migração/importação (bloqueados via .htaccess)
@@ -37,6 +37,7 @@ Tema customizado para o site do **Grupo de Cromatografia da Universidade Federal
    - `labitech` (LabItech — tema verde)
    - `lta` (LTA — tema teal/azul-petróleo)
    - `noticias` (listagem com filtro por ano)
+   - `publicacoes` (listagem completa de publicações com filtro por laboratório, ano e busca)
    - `equipe` (listagem dinâmica de membros por cargo)
 3. **Links permanentes:** em **Configurações → Links permanentes**, selecione **Nome do post** (`/%postname%/`).
 4. **Gerenciamento pelo painel WordPress (sem editar código):**

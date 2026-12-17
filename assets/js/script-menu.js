@@ -123,6 +123,100 @@ if (memberSearchInput) {
   });
 }
 
+/* --- 3b. Filtro de Publicações (Laboratório + Ano + Busca + ?lab=slug) --- */
+const pubLabButtons = document.querySelectorAll(".pub-lab-btn[data-pub-lab]");
+const pubYearButtons = document.querySelectorAll(".pub-year-btn[data-pub-year]");
+const pubSearchInput = document.getElementById("pub-search");
+
+if (pubLabButtons.length > 0 || pubYearButtons.length > 0 || pubSearchInput) {
+  let activePubLab = "all";
+  let activePubYear = "all";
+
+  const pubItems = document.querySelectorAll(".pub-archive-item");
+  const pubGroups = document.querySelectorAll(".pub-year-group");
+  const pubHeaders = document.querySelectorAll(".pub-year-section");
+  const pubCountEl = document.getElementById("pub-count");
+  const pubEmptyEl = document.getElementById("pub-empty-state");
+
+  const updatePublicationsVisibility = () => {
+    const query = pubSearchInput ? pubSearchInput.value.trim().toLowerCase() : "";
+    let visibleCount = 0;
+
+    pubItems.forEach((item) => {
+      const itemLabs = (item.getAttribute("data-labs") || "").split(/\s+/).filter(Boolean);
+      const itemYear = item.getAttribute("data-year") || "";
+      const itemSearch = item.getAttribute("data-search") || item.textContent.toLowerCase();
+
+      const labMatch = activePubLab === "all" || itemLabs.includes(activePubLab);
+      const yearMatch = activePubYear === "all" || itemYear === activePubYear;
+      const searchMatch = !query || itemSearch.includes(query);
+      const show = labMatch && yearMatch && searchMatch;
+
+      item.setAttribute("data-hidden", show ? "false" : "true");
+      if (show) {
+        visibleCount += 1;
+      }
+    });
+
+    pubGroups.forEach((group) => {
+      const year = group.getAttribute("data-year");
+      const visibleInGroup = group.querySelectorAll('.pub-archive-item:not([data-hidden="true"])').length > 0;
+      group.setAttribute("data-hidden", visibleInGroup ? "false" : "true");
+      pubHeaders.forEach((heading) => {
+        if (heading.getAttribute("data-year") === year) {
+          heading.setAttribute("data-hidden", visibleInGroup ? "false" : "true");
+        }
+      });
+    });
+
+    if (pubCountEl) {
+      pubCountEl.textContent = `Exibindo ${visibleCount} ${visibleCount === 1 ? "publicação" : "publicações"}`;
+    }
+    if (pubEmptyEl) {
+      pubEmptyEl.hidden = visibleCount > 0;
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const initialLab = (params.get("lab") || "").trim().toLowerCase();
+  if (initialLab) {
+    const matchingLabBtn = Array.from(pubLabButtons).find(
+      (btn) => btn.getAttribute("data-pub-lab") === initialLab
+    );
+    if (matchingLabBtn) {
+      pubLabButtons.forEach((btn) => btn.classList.remove("active"));
+      matchingLabBtn.classList.add("active");
+      activePubLab = initialLab;
+    }
+  }
+
+  pubLabButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      pubLabButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      activePubLab = button.getAttribute("data-pub-lab") || "all";
+      updatePublicationsVisibility();
+    });
+  });
+
+  pubYearButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      pubYearButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      activePubYear = button.getAttribute("data-pub-year") || "all";
+      updatePublicationsVisibility();
+    });
+  });
+
+  if (pubSearchInput) {
+    pubSearchInput.addEventListener("input", updatePublicationsVisibility);
+  }
+
+  updatePublicationsVisibility();
+}
+
 /* --- 4. Estado de Scroll (Header & Botão Voltar ao Topo) --- */
 function handleScrollState() {
   const y = window.scrollY || window.pageYOffset;
