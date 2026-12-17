@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-  <main>
+  <main id="conteudo-principal">
     <section class="editorial-article-wrap error-404-wrap">
       <div class="editorial-reading-container error-404-center">
         <span class="eyebrow-label">Erro 404</span>

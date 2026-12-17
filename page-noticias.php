@@ -1,15 +1,17 @@
 <?php get_header(); ?>
 
-  <main>
+  <main id="conteudo-principal">
     <section id="noticias" class="editorial-page-header">
       <div class="site-container">
         <?php
         $busca_noticias = new WP_Query(
             array(
-                'post_type'      => 'post',
-                'post_status'    => 'publish',
-                'posts_per_page' => -1,
-                'no_found_rows'  => true,
+                'post_type'              => 'post',
+                'post_status'            => 'publish',
+                'posts_per_page'         => -1,
+                'no_found_rows'          => true,
+                'update_post_term_cache' => false,
+                'ignore_sticky_posts'    => true,
             )
         );
 
@@ -37,9 +39,9 @@
 
         <div class="editorial-toolbar">
           <div class="editorial-filter-group" role="group" aria-label="Filtrar notícias por ano">
-            <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
             <?php foreach ( $anos_publicados as $ano_filtro ) : ?>
-              <button type="button" class="filter-btn" data-filter="<?php echo esc_attr( $ano_filtro ); ?>">
+              <button type="button" class="filter-btn" data-filter="<?php echo esc_attr( $ano_filtro ); ?>" aria-pressed="false">
                 <?php echo esc_html( $ano_filtro ); ?>
               </button>
             <?php endforeach; ?>
@@ -91,9 +93,9 @@
                   <a href="<?php the_permalink(); ?>" class="news-compact-thumb">
                     <?php
                     if ( has_post_thumbnail() ) {
-                        the_post_thumbnail( 'large', array( 'loading' => 'lazy' ) );
+                        the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
                     } else {
-                        echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title() ) . '" class="noticia-imagem-fallback" loading="lazy" />';
+                        echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title() ) . '" class="noticia-imagem-fallback" loading="lazy" decoding="async" />';
                     }
                     ?>
                   </a>
@@ -118,6 +120,11 @@
 
             echo '</div>';
             wp_reset_postdata();
+            ?>
+            <p id="news-empty-state" class="empty-editorial-note" hidden>
+              Nenhuma notícia encontrada para os filtros selecionados.
+            </p>
+            <?php
         else :
             ?>
             <p class="empty-editorial-note">Nenhuma notícia encontrada.</p>

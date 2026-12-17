@@ -9,7 +9,7 @@ get_template_part(
         'hero_title'          => 'Laboratório de<br />Cromatografia',
         'hero_highlight'      => '(LabCroma)',
         'hero_description'    => 'Metodologias analíticas cromatográficas avançadas para aplicações ambientais, alimentares e produtos naturais',
-        'hero_image'          => 'gc-ms.png',
+        'hero_image'          => 'gc-ms.jpg',
         'hero_image_alt'      => 'Equipamento GC-MS do Laboratório LabCroma',
         'research_paragraphs' => array(
             'O Laboratório de Cromatografia desenvolve pesquisas voltadas ao <strong>desenvolvimento e aplicação de métodos cromatográficos</strong> para análise de gases e compostos orgânicos, com ênfase na avaliação da poluição atmosférica, veicular e ambiental. As atividades incluem a identificação e quantificação de compostos voláteis e semivoláteis em diferentes matrizes, com foco em monitoramento e controle ambiental.',
@@ -35,7 +35,7 @@ get_template_part(
         ),
         'equipments'          => array(
             array(
-                'image'       => 'gc-ms.png',
+                'image'       => 'gc-ms.jpg',
                 'alt'         => 'Cromatógrafo Gasoso acoplado à Espectrometria de Massas (CG-MS)',
                 'name'        => 'Cromatógrafo Gasoso acoplado à Espectrometria de Massas (CG-MS)',
                 'description' => 'É utilizado para a separação, identificação e quantificação de compostos orgânicos voláteis e semivoláteis em diferentes matrizes. A técnica combina alta eficiência cromatográfica e elevada seletividade, sendo essencial em estudos de poluição atmosférica, veicular e ambiental, bem como em aplicações ambientais, alimentares e de produtos naturais.',
@@ -47,7 +47,7 @@ get_template_part(
                 'description' => 'É utilizado na análise quantitativa de compostos orgânicos voláteis e semivoláteis, com excelente reprodutibilidade e sensibilidade. É uma técnica consolidada para aplicações em controle ambiental, avaliação da poluição atmosférica e veicular, e análises de produtos ambientais e naturais.',
             ),
             array(
-                'image'       => 'gc-bid.png',
+                'image'       => 'gc-bid.jpg',
                 'alt'         => 'Cromatógrafo Gasoso com Detector de Ionização por Descarga (GC-BID)',
                 'name'        => 'Cromatógrafo Gasoso com Detector de Ionização por Descarga (GC-BID)',
                 'description' => 'É empregado na detecção universal de compostos orgânicos e inorgânicos, apresentando alta sensibilidade e ampla faixa linear. É amplamente utilizado no monitoramento ambiental e na análise de gases, permitindo a quantificação confiável de compostos em baixos níveis de concentração.',

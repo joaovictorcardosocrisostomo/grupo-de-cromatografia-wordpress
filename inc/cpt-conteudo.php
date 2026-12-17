@@ -484,12 +484,9 @@ function cromatografia_get_publicacoes( $lab_slug, $fallback = array(), $limit =
         array(
             'post_type'      => 'publicacao',
             'post_status'    => 'publish',
-            'posts_per_page' => $limit > 0 ? $limit : -1,
-            'meta_key'       => 'publicacao_ano',
-            'orderby'        => array(
-                'meta_value_num' => 'DESC',
-                'date'           => 'DESC',
-            ),
+            'posts_per_page' => -1,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
             'tax_query'      => array(
                 array(
                     'taxonomy' => 'laboratorio',
@@ -517,7 +514,14 @@ function cromatografia_get_publicacoes( $lab_slug, $fallback = array(), $limit =
     }
     wp_reset_postdata();
 
-    return $itens;
+    usort(
+        $itens,
+        function ( $a, $b ) {
+            return (int) $b['year'] <=> (int) $a['year'];
+        }
+    );
+
+    return $limit > 0 ? array_slice( $itens, 0, $limit ) : $itens;
 }
 
 /**

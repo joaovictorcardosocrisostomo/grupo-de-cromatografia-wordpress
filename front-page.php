@@ -3,13 +3,15 @@ get_header();
 $theme_uri = get_template_directory_uri();
 ?>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- 1. HERO COM CARTÃO EDITORIAL FLUTUANTE (Referência: Unicamp) -->
     <section id="hero" class="hero-editorial">
       <div class="hero-backdrop">
         <img
-          src="<?php echo esc_url( $theme_uri . '/assets/img/labs/gc-bid.png' ); ?>"
+          src="<?php echo esc_url( $theme_uri . '/assets/img/labs/gc-bid.jpg' ); ?>"
           alt="Equipamento de cromatografia gasosa GC-BID do Grupo de Cromatografia da UFC"
+          fetchpriority="high"
+          decoding="async"
         />
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
@@ -111,14 +113,14 @@ $theme_uri = get_template_directory_uri();
             'slug'  => 'croma',
             'name'  => 'LabCroma',
             'sub'   => 'Cromatografia Gasosa',
-            'image' => 'gc-ms.png',
+            'image' => 'gc-ms.jpg',
             'color' => 'var(--lab-croma)',
         ),
         array(
             'slug'  => 'labpoa',
             'name'  => 'LabPOA',
             'sub'   => 'Processos Oxidativos',
-            'image' => 'toc.png',
+            'image' => 'toc.jpg',
             'color' => 'var(--lab-labpoa)',
         ),
         array(
@@ -182,6 +184,7 @@ $theme_uri = get_template_directory_uri();
                   src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $lab['image'] ); ?>"
                   alt="<?php echo esc_attr( $lab['name'] . ' — ' . $lab['sub'] ); ?>"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div class="mosaic-card-overlay" aria-hidden="true"></div>
                 <div class="mosaic-card-caption">
@@ -199,10 +202,12 @@ $theme_uri = get_template_directory_uri();
     <?php
     $busca_noticias_home = new WP_Query(
         array(
-            'post_type'      => 'post',
-            'post_status'    => 'publish',
-            'posts_per_page' => 5,
-            'no_found_rows'  => true,
+            'post_type'              => 'post',
+            'post_status'            => 'publish',
+            'posts_per_page'         => 5,
+            'no_found_rows'          => true,
+            'update_post_term_cache' => false,
+            'ignore_sticky_posts'    => true,
         )
     );
     $noticias_posts = ! empty( $busca_noticias_home->posts ) ? $busca_noticias_home->posts : array();
@@ -229,9 +234,9 @@ $theme_uri = get_template_directory_uri();
               <a href="<?php echo esc_url( get_permalink( $featured_post ) ); ?>" class="news-featured-thumb">
                 <?php
                 if ( has_post_thumbnail( $featured_post ) ) {
-                    echo get_the_post_thumbnail( $featured_post, 'large', array( 'loading' => 'lazy' ) );
+                    echo get_the_post_thumbnail( $featured_post, 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
                 } else {
-                    echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title( $featured_post ) ) . '" class="noticia-imagem-fallback" loading="lazy" />';
+                    echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title( $featured_post ) ) . '" class="noticia-imagem-fallback" loading="lazy" decoding="async" />';
                 }
                 ?>
               </a>
@@ -259,9 +264,9 @@ $theme_uri = get_template_directory_uri();
                     <a href="<?php echo esc_url( get_permalink( $post_item ) ); ?>" class="news-compact-thumb">
                       <?php
                       if ( has_post_thumbnail( $post_item ) ) {
-                          echo get_the_post_thumbnail( $post_item, 'medium_large', array( 'loading' => 'lazy' ) );
+                          echo get_the_post_thumbnail( $post_item, 'medium_large', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
                       } else {
-                          echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title( $post_item ) ) . '" class="noticia-imagem-fallback" loading="lazy" />';
+                          echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="' . esc_attr( get_the_title( $post_item ) ) . '" class="noticia-imagem-fallback" loading="lazy" decoding="async" />';
                       }
                       ?>
                     </a>
@@ -515,8 +520,9 @@ $theme_uri = get_template_directory_uri();
                         'medium_large',
                         false,
                         array(
-                            'loading' => 'lazy',
-                            'alt'     => $livro['alt'] ?? '',
+                            'loading'  => 'lazy',
+                            'decoding' => 'async',
+                            'alt'      => $livro['alt'] ?? '',
                         )
                     );
                 } elseif ( ! empty( $livro['image'] ) ) {
@@ -525,6 +531,7 @@ $theme_uri = get_template_directory_uri();
                       src="<?php echo esc_url( $theme_uri . '/assets/img/books/' . $livro['image'] ); ?>"
                       alt="<?php echo esc_attr( $livro['alt'] ?? '' ); ?>"
                       loading="lazy"
+                      decoding="async"
                     />
                     <?php
                 }

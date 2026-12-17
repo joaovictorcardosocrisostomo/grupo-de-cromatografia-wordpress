@@ -7,11 +7,15 @@ $brand_uri = get_template_directory_uri() . '/assets/img/brand/';
   <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" href="<?php echo esc_url( $brand_uri . 'favicon.svg' ); ?>" />
     <?php wp_head(); ?>
   </head>
   <body <?php body_class(); ?> id="top">
     <?php wp_body_open(); ?>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
     <header id="header-div" class="site-header">
       <div class="site-container site-header-inner">
@@ -29,25 +33,49 @@ $brand_uri = get_template_directory_uri() . '/assets/img/brand/';
           } else {
               ?>
               <ul class="menu">
-                <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo is_front_page() ? 'is-active' : ''; ?>">Início</a></li>
+                <li>
+                  <a
+                    href="<?php echo esc_url( home_url( '/' ) ); ?>"
+                    class="<?php echo is_front_page() ? 'is-active' : ''; ?>"
+                    <?php echo is_front_page() ? 'aria-current="page"' : ''; ?>
+                  >Início</a>
+                </li>
 
                 <li class="dropdown-pai">
                   <a href="<?php echo esc_url( home_url( '/#linhasPesquisa' ) ); ?>" aria-haspopup="true" class="<?php echo ! empty( $page_ctx['is_lab'] ) ? 'is-active' : ''; ?>">
                     Laboratórios <span class="nav-chevron" aria-hidden="true">▾</span>
                   </a>
                   <ul class="dropdown-gaveta">
-                    <li><a href="<?php echo esc_url( home_url( '/croma' ) ); ?>">LabCroma</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/labpoa' ) ); ?>">LabPOA</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/lat' ) ); ?>">LAT</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/lanagua' ) ); ?>">Lanagua</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/labitech' ) ); ?>">LabItech</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/lta' ) ); ?>">LTA</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/croma' ) ); ?>" <?php echo is_page( 'croma' ) ? 'aria-current="page"' : ''; ?>>LabCroma</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/labpoa' ) ); ?>" <?php echo is_page( 'labpoa' ) ? 'aria-current="page"' : ''; ?>>LabPOA</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/lat' ) ); ?>" <?php echo is_page( 'lat' ) ? 'aria-current="page"' : ''; ?>>LAT</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/lanagua' ) ); ?>" <?php echo is_page( 'lanagua' ) ? 'aria-current="page"' : ''; ?>>Lanagua</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/labitech' ) ); ?>" <?php echo is_page( 'labitech' ) ? 'aria-current="page"' : ''; ?>>LabItech</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/lta' ) ); ?>" <?php echo is_page( 'lta' ) ? 'aria-current="page"' : ''; ?>>LTA</a></li>
                   </ul>
                 </li>
 
-                <li><a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>" class="<?php echo ( is_page( 'noticias' ) || is_singular( 'post' ) ) ? 'is-active' : ''; ?>">Notícias</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>" class="<?php echo is_page( 'publicacoes' ) ? 'is-active' : ''; ?>">Publicações</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/equipe' ) ); ?>" class="<?php echo is_page( 'equipe' ) ? 'is-active' : ''; ?>">Equipe</a></li>
+                <li>
+                  <a
+                    href="<?php echo esc_url( home_url( '/noticias' ) ); ?>"
+                    class="<?php echo ( is_page( 'noticias' ) || is_singular( 'post' ) ) ? 'is-active' : ''; ?>"
+                    <?php echo is_page( 'noticias' ) ? 'aria-current="page"' : ''; ?>
+                  >Notícias</a>
+                </li>
+                <li>
+                  <a
+                    href="<?php echo esc_url( home_url( '/publicacoes' ) ); ?>"
+                    class="<?php echo is_page( 'publicacoes' ) ? 'is-active' : ''; ?>"
+                    <?php echo is_page( 'publicacoes' ) ? 'aria-current="page"' : ''; ?>
+                  >Publicações</a>
+                </li>
+                <li>
+                  <a
+                    href="<?php echo esc_url( home_url( '/equipe' ) ); ?>"
+                    class="<?php echo is_page( 'equipe' ) ? 'is-active' : ''; ?>"
+                    <?php echo is_page( 'equipe' ) ? 'aria-current="page"' : ''; ?>
+                  >Equipe</a>
+                </li>
               </ul>
               <?php
           }

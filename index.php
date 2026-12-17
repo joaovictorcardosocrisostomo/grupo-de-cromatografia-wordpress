@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-  <main>
+  <main id="conteudo-principal">
     <section class="editorial-article-wrap">
       <div class="editorial-reading-container">
         <?php if ( have_posts() ) : ?>

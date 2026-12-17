@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-  <main>
+  <main id="conteudo-principal">
     <article id="noticia-aberta" class="editorial-article-wrap">
       <div class="editorial-reading-container">
         <nav class="editorial-breadcrumb" aria-label="Navegação estrutural">

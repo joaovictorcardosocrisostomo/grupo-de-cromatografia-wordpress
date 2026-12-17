@@ -35,7 +35,7 @@ get_template_part(
         ),
         'equipments'          => array(
             array(
-                'image'       => 'hplc-dad.png',
+                'image'       => 'hplc-dad.jpg',
                 'alt'         => 'Sistema de Cromatografia Líquida de Alta Eficiência (HPLC-DAD)',
                 'name'        => 'Cromatografia Líquida de Alta Eficiência (HPLC-DAD)',
                 'description' => 'Utilizada para separação, identificação e quantificação de compostos orgânicos em diferentes matrizes com elevada precisão e reprodutibilidade, atendendo a demandas de pesquisa analítica, monitoramento ambiental e controle de qualidade.',

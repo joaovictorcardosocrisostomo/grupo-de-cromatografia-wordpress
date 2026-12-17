@@ -35,9 +35,29 @@ body {
   line-height: 1.65;
   color: var(--ink-primary);
   background-color: var(--bg-page);
+  padding-top: var(--header-height, 75px);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.7rem 1.15rem;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link:focus {
+  top: 0.85rem;
 }
 
 img,
@@ -1493,8 +1513,14 @@ input:focus-visible {
 .noticia-year-section[data-hidden="true"],
 .pub-archive-item[data-hidden="true"],
 .pub-year-group[data-hidden="true"],
-.pub-year-section[data-hidden="true"] {
+.pub-year-section[data-hidden="true"],
+.member-role-group[data-hidden="true"],
+.member-alumni-block[data-hidden="true"] {
   display: none;
+}
+
+.member-role-group:first-child .editorial-year-heading {
+  margin-top: 0;
 }
 
 /* Publicações (Arquivo Completo) */

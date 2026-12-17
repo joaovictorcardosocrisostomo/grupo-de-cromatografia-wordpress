@@ -35,7 +35,7 @@ foreach ( array_keys( $labs_presentes ) as $slug ) {
 }
 ?>
 
-  <main>
+  <main id="conteudo-principal">
     <section id="publicacoes-acervo" class="editorial-page-header">
       <div class="site-container">
         <nav class="editorial-breadcrumb" aria-label="Navegação estrutural">
@@ -61,9 +61,9 @@ foreach ( array_keys( $labs_presentes ) as $slug ) {
           <div class="pub-filter-row">
             <span class="pub-filter-label">Laboratório</span>
             <div class="editorial-filter-group" role="group" aria-label="Filtrar publicações por laboratório">
-              <button type="button" class="filter-btn pub-lab-btn active" data-pub-lab="all">Todos</button>
+              <button type="button" class="filter-btn pub-lab-btn active" data-pub-lab="all" aria-pressed="true">Todos</button>
               <?php foreach ( $labs_ordenados as $slug => $label ) : ?>
-                <button type="button" class="filter-btn pub-lab-btn" data-pub-lab="<?php echo esc_attr( $slug ); ?>">
+                <button type="button" class="filter-btn pub-lab-btn" data-pub-lab="<?php echo esc_attr( $slug ); ?>" aria-pressed="false">
                   <?php echo esc_html( $label ); ?>
                 </button>
               <?php endforeach; ?>
@@ -73,9 +73,9 @@ foreach ( array_keys( $labs_presentes ) as $slug ) {
           <div class="pub-filter-row">
             <span class="pub-filter-label">Ano</span>
             <div class="editorial-filter-group" role="group" aria-label="Filtrar publicações por ano">
-              <button type="button" class="filter-btn pub-year-btn active" data-pub-year="all">Todos os anos</button>
+              <button type="button" class="filter-btn pub-year-btn active" data-pub-year="all" aria-pressed="true">Todos os anos</button>
               <?php foreach ( $anos_disponiveis as $ano_filtro ) : ?>
-                <button type="button" class="filter-btn pub-year-btn" data-pub-year="<?php echo esc_attr( $ano_filtro ); ?>">
+                <button type="button" class="filter-btn pub-year-btn" data-pub-year="<?php echo esc_attr( $ano_filtro ); ?>" aria-pressed="false">
                   <?php echo esc_html( $ano_filtro ); ?>
                 </button>
               <?php endforeach; ?>

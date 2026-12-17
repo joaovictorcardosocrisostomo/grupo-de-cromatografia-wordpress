@@ -9,7 +9,7 @@ get_template_part(
         'hero_title'          => 'Laboratório de Processos<br />Oxidativos Avançados',
         'hero_highlight'      => '(LabPOA)',
         'hero_description'    => 'Soluções inovadoras em tratamento de efluentes e produção de hidrogênio de baixa emissão de carbono',
-        'hero_image'          => 'toc.png',
+        'hero_image'          => 'toc.jpg',
         'hero_image_alt'      => 'Analisador de Carbono Orgânico Total (COT) do Laboratório LabPOA',
         'research_paragraphs' => array(
             'O Laboratório de Processos Oxidativos Avançados (LabPOA) desenvolve soluções inovadoras para o <strong>tratamento de efluentes</strong>. Com mais de 10 anos de atuação, o laboratório combina processos oxidativos avançados com técnicas eletroquímicas para resolver problemas críticos de contaminação hídrica.',
@@ -35,7 +35,7 @@ get_template_part(
         ),
         'equipments'          => array(
             array(
-                'image'       => 'toc.png',
+                'image'       => 'toc.jpg',
                 'alt'         => 'Analisador de Carbono Orgânico Total (COT)',
                 'name'        => 'Analisador de Carbono Orgânico Total (COT)',
                 'description' => 'Equipamento utilizado para a determinação precisa de carbono orgânico total, carbono inorgânico e carbono total em amostras líquidas. Amplamente empregado em pesquisas laboratoriais, controle de qualidade e análises ambientais, destaca-se pela alta sensibilidade, confiabilidade dos resultados e facilidade de operação.',

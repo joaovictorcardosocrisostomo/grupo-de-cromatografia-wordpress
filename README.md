@@ -9,7 +9,7 @@ Tema customizado para o site do **Grupo de Cromatografia da Universidade Federal
 ├── assets/
 │   ├── css/                # style.css (layout/responsividade) e temas.css (paletas por lab)
 │   ├── img/                # Imagens de marca (SVGs), laboratórios, livros, ícones e membros
-│   └── js/                 # script.js (carrosséis Swiper da Home) e script-menu.js (menu/filtro/timeline)
+│   └── js/                 # script-menu.js (menu, filtros de notícias/publicações/equipe e scroll UX)
 ├── inc/
 │   ├── cpt-membros.php     # CPT Membros + taxonomia Cargos + metabox
 │   └── cpt-conteudo.php    # CPTs Livros, Publicações, Equipamentos + taxonomia Laboratórios

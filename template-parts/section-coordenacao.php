@@ -72,6 +72,7 @@ $coord = wp_parse_args( is_array( $args ) ? $args : array(), $defaults );
                 src="<?php echo esc_url( $theme_uri . '/assets/img/members/' . $coord['photo'] ); ?>"
                 alt="<?php echo esc_attr( 'Foto de ' . $coord['name'] ); ?>"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

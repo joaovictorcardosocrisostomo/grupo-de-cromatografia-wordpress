@@ -29,7 +29,7 @@ $lab_code_label = trim( $hero_highlight, '()' );
 $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
 ?>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- 1. HERO DO LABORATÓRIO COM CARTÃO BRANCO FLUTUANTE (Referência: Unicamp) -->
     <section id="hero" class="hero-editorial">
       <?php if ( ! empty( $hero_image ) ) : ?>
@@ -37,6 +37,8 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
           <img
             src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $hero_image ); ?>"
             alt="<?php echo esc_attr( $hero_image_alt ); ?>"
+            fetchpriority="high"
+            decoding="async"
           />
           <div class="hero-scrim" aria-hidden="true"></div>
         </div>
@@ -99,13 +101,19 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
                     (int) $first_eq['attachment_id'],
                     'large',
                     false,
-                    array( 'alt' => $first_eq['alt'] ?? $first_eq['name'] )
+                    array(
+                        'loading'  => 'lazy',
+                        'decoding' => 'async',
+                        'alt'      => $first_eq['alt'] ?? $first_eq['name'],
+                    )
                 );
             } elseif ( $first_eq && ! empty( $first_eq['image'] ) ) {
                 ?>
                 <img
                   src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $first_eq['image'] ); ?>"
                   alt="<?php echo esc_attr( $first_eq['alt'] ?? $first_eq['name'] ); ?>"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <?php
             } elseif ( ! empty( $hero_image ) ) {
@@ -113,6 +121,8 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
                 <img
                   src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $hero_image ); ?>"
                   alt="<?php echo esc_attr( $hero_image_alt ); ?>"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <?php
             }
@@ -208,8 +218,9 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
                         'large',
                         false,
                         array(
-                            'loading' => 'lazy',
-                            'alt'     => $eq['alt'] ?? $eq['name'],
+                            'loading'  => 'lazy',
+                            'decoding' => 'async',
+                            'alt'      => $eq['alt'] ?? $eq['name'],
                         )
                     );
                 } elseif ( ! empty( $eq['image'] ) ) {
@@ -218,6 +229,7 @@ $first_eq       = ! empty( $equipments ) ? $equipments[0] : null;
                       src="<?php echo esc_url( $theme_uri . '/assets/img/labs/' . $eq['image'] ); ?>"
                       alt="<?php echo esc_attr( $eq['alt'] ?? $eq['name'] ); ?>"
                       loading="lazy"
+                      decoding="async"
                     />
                     <?php
                 }

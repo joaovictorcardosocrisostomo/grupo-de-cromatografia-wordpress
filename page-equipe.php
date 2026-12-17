@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-  <main>
+  <main id="conteudo-principal">
     <section class="editorial-page-header">
       <div class="site-container">
         <nav class="editorial-breadcrumb" aria-label="Navegação estrutural">
@@ -40,50 +40,72 @@
 
     <section class="members-section section-editorial section-white">
       <div class="site-container">
-        <h2 class="editorial-year-heading" id="Coordenadores">Coordenadores</h2>
-        <ul class="members-grid">
-          <?php cromatografia_renderizar_membros( 'coordenador' ); ?>
-        </ul>
-
-        <h2 class="editorial-year-heading" id="Pesquisadores">Pesquisadores</h2>
-        <ul class="members-grid">
-          <?php cromatografia_renderizar_membros( 'pesquisador' ); ?>
-        </ul>
-
-        <h2 class="editorial-year-heading" id="Doutorando">Doutorandos</h2>
-        <ul class="members-grid">
-          <?php cromatografia_renderizar_membros( 'doutorando' ); ?>
-        </ul>
-
-        <h2 class="editorial-year-heading" id="Mestrando">Mestrandos</h2>
-        <ul class="members-grid">
-          <?php cromatografia_renderizar_membros( 'mestrando' ); ?>
-        </ul>
-
-        <h2 class="editorial-year-heading" id="iniciacao-cientifica">Iniciação Científica</h2>
-        <ul class="members-grid">
-          <?php cromatografia_renderizar_membros( 'iniciacao-cientifica' ); ?>
-        </ul>
-
-        <div id="Alumni" class="alumni-editorial-header">
-          <span class="eyebrow-label">Egressos do Grupo</span>
-          <h2 class="section-serif-title">Alumni</h2>
+        <div class="member-role-group">
+          <h2 class="editorial-year-heading" id="Coordenadores">Coordenadores</h2>
+          <ul class="members-grid">
+            <?php cromatografia_renderizar_membros( 'coordenador' ); ?>
+          </ul>
         </div>
 
-        <h3 class="alumni-sub-heading">Doutorado</h3>
-        <div class="alumni-cards-grid">
-          <?php cromatografia_renderizar_membros( 'alumni-doutorado', 'info-grid', 'div' ); ?>
+        <div class="member-role-group">
+          <h2 class="editorial-year-heading" id="Pesquisadores">Pesquisadores</h2>
+          <ul class="members-grid">
+            <?php cromatografia_renderizar_membros( 'pesquisador' ); ?>
+          </ul>
         </div>
 
-        <h3 class="alumni-sub-heading">Mestrado</h3>
-        <div class="alumni-cards-grid">
-          <?php cromatografia_renderizar_membros( 'alumni-mestrado', 'info-grid', 'div' ); ?>
+        <div class="member-role-group">
+          <h2 class="editorial-year-heading" id="Doutorando">Doutorandos</h2>
+          <ul class="members-grid">
+            <?php cromatografia_renderizar_membros( 'doutorando' ); ?>
+          </ul>
         </div>
 
-        <h3 class="alumni-sub-heading">Iniciação Científica</h3>
-        <div class="alumni-cards-grid">
-          <?php cromatografia_renderizar_membros( 'alumni-ic', 'info-grid', 'div' ); ?>
+        <div class="member-role-group">
+          <h2 class="editorial-year-heading" id="Mestrando">Mestrandos</h2>
+          <ul class="members-grid">
+            <?php cromatografia_renderizar_membros( 'mestrando' ); ?>
+          </ul>
         </div>
+
+        <div class="member-role-group">
+          <h2 class="editorial-year-heading" id="iniciacao-cientifica">Iniciação Científica</h2>
+          <ul class="members-grid">
+            <?php cromatografia_renderizar_membros( 'iniciacao-cientifica' ); ?>
+          </ul>
+        </div>
+
+        <div class="member-alumni-block">
+          <div id="Alumni" class="alumni-editorial-header">
+            <span class="eyebrow-label">Egressos do Grupo</span>
+            <h2 class="section-serif-title">Alumni</h2>
+          </div>
+
+          <div class="member-role-group">
+            <h3 class="alumni-sub-heading">Doutorado</h3>
+            <div class="alumni-cards-grid">
+              <?php cromatografia_renderizar_membros( 'alumni-doutorado', 'info-grid', 'div' ); ?>
+            </div>
+          </div>
+
+          <div class="member-role-group">
+            <h3 class="alumni-sub-heading">Mestrado</h3>
+            <div class="alumni-cards-grid">
+              <?php cromatografia_renderizar_membros( 'alumni-mestrado', 'info-grid', 'div' ); ?>
+            </div>
+          </div>
+
+          <div class="member-role-group">
+            <h3 class="alumni-sub-heading">Iniciação Científica</h3>
+            <div class="alumni-cards-grid">
+              <?php cromatografia_renderizar_membros( 'alumni-ic', 'info-grid', 'div' ); ?>
+            </div>
+          </div>
+        </div>
+
+        <p id="member-empty-state" class="empty-editorial-note" hidden>
+          Nenhum membro encontrado para a busca informada.
+        </p>
       </div>
     </section>
   </main>

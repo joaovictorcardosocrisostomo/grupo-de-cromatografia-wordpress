@@ -63,9 +63,19 @@ if (mobileMenuBtn && menuHeader) {
   });
 }
 
+/* Helper compartilhado para estado visual e acessível dos botões de filtro */
+function setActiveFilterButton(buttons, activeButton) {
+  buttons.forEach((btn) => {
+    const isActive = btn === activeButton;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
 /* --- 2. Filtro de Notícias por Ano + Busca em tempo real --- */
 const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
 const newsSearchInput = document.getElementById("news-search");
+const newsEmptyEl = document.getElementById("news-empty-state");
 let currentYearFilter = "all";
 
 function updateNewsVisibility() {
@@ -73,12 +83,15 @@ function updateNewsVisibility() {
   const cards = document.querySelectorAll(".noticia-card");
   const yearGroups = document.querySelectorAll(".noticias-content");
   const yearHeaders = document.querySelectorAll(".noticia-year-section");
+  let visibleTotal = 0;
 
   cards.forEach((card) => {
     const yearMatch = currentYearFilter === "all" || card.getAttribute("data-year") === currentYearFilter;
     const text = card.getAttribute("data-search") || card.textContent.toLowerCase();
     const searchMatch = !query || text.includes(query);
-    card.setAttribute("data-hidden", yearMatch && searchMatch ? "false" : "true");
+    const show = yearMatch && searchMatch;
+    card.setAttribute("data-hidden", show ? "false" : "true");
+    if (show) visibleTotal += 1;
   });
 
   yearGroups.forEach((group) => {
@@ -92,14 +105,17 @@ function updateNewsVisibility() {
       }
     });
   });
+
+  if (newsEmptyEl) {
+    newsEmptyEl.hidden = visibleTotal > 0;
+  }
 }
 
 if (filterButtons.length > 0) {
   filterButtons.forEach((button) => {
     button.addEventListener("click", (e) => {
       e.preventDefault();
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
+      setActiveFilterButton(filterButtons, button);
       currentYearFilter = button.getAttribute("data-filter") || "all";
       updateNewsVisibility();
     });
@@ -114,12 +130,38 @@ if (newsSearchInput) {
 const memberSearchInput = document.getElementById("member-search");
 if (memberSearchInput) {
   const memberCards = document.querySelectorAll(".members-section .editorial-member-card");
+  const roleGroups = document.querySelectorAll(".members-section .member-role-group");
+  const alumniBlock = document.querySelector(".members-section .member-alumni-block");
+  const memberEmptyEl = document.getElementById("member-empty-state");
+
   memberSearchInput.addEventListener("input", () => {
     const q = memberSearchInput.value.trim().toLowerCase();
+    let visibleMembers = 0;
+
     memberCards.forEach((card) => {
       const hay = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
-      card.style.display = !q || hay.includes(q) ? "" : "none";
+      const show = !q || hay.includes(q);
+      card.style.display = show ? "" : "none";
+      if (show) visibleMembers += 1;
     });
+
+    roleGroups.forEach((group) => {
+      const hasVisible = Array.from(group.querySelectorAll(".editorial-member-card")).some(
+        (card) => card.style.display !== "none"
+      );
+      group.setAttribute("data-hidden", hasVisible ? "false" : "true");
+    });
+
+    if (alumniBlock) {
+      const hasVisibleAlumni = Array.from(alumniBlock.querySelectorAll(".editorial-member-card")).some(
+        (card) => card.style.display !== "none"
+      );
+      alumniBlock.setAttribute("data-hidden", hasVisibleAlumni ? "false" : "true");
+    }
+
+    if (memberEmptyEl) {
+      memberEmptyEl.hidden = visibleMembers > 0;
+    }
   });
 }
 
@@ -184,8 +226,7 @@ if (pubLabButtons.length > 0 || pubYearButtons.length > 0 || pubSearchInput) {
       (btn) => btn.getAttribute("data-pub-lab") === initialLab
     );
     if (matchingLabBtn) {
-      pubLabButtons.forEach((btn) => btn.classList.remove("active"));
-      matchingLabBtn.classList.add("active");
+      setActiveFilterButton(pubLabButtons, matchingLabBtn);
       activePubLab = initialLab;
     }
   }
@@ -193,8 +234,7 @@ if (pubLabButtons.length > 0 || pubYearButtons.length > 0 || pubSearchInput) {
   pubLabButtons.forEach((button) => {
     button.addEventListener("click", (e) => {
       e.preventDefault();
-      pubLabButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
+      setActiveFilterButton(pubLabButtons, button);
       activePubLab = button.getAttribute("data-pub-lab") || "all";
       updatePublicationsVisibility();
     });
@@ -203,8 +243,7 @@ if (pubLabButtons.length > 0 || pubYearButtons.length > 0 || pubSearchInput) {
   pubYearButtons.forEach((button) => {
     button.addEventListener("click", (e) => {
       e.preventDefault();
-      pubYearButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
+      setActiveFilterButton(pubYearButtons, button);
       activePubYear = button.getAttribute("data-pub-year") || "all";
       updatePublicationsVisibility();
     });
@@ -218,7 +257,10 @@ if (pubLabButtons.length > 0 || pubYearButtons.length > 0 || pubSearchInput) {
 }
 
 /* --- 4. Estado de Scroll (Header & Botão Voltar ao Topo) --- */
+let scrollTicking = false;
+
 function handleScrollState() {
+  scrollTicking = false;
   const y = window.scrollY || window.pageYOffset;
   if (headerEl) {
     headerEl.classList.toggle("is-scrolled", y > 20);
@@ -228,17 +270,30 @@ function handleScrollState() {
   }
 }
 
-window.addEventListener("scroll", handleScrollState, { passive: true });
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(handleScrollState);
+    }
+  },
+  { passive: true }
+);
 handleScrollState();
 
 /* --- 5. Compensação da altura do Header fixo --- */
 function updateHeaderHeight() {
   if (!headerEl) return;
-  const h = headerEl.offsetHeight;
-  document.documentElement.style.setProperty("--header-height", h + "px");
-  document.body.style.paddingTop = h + "px";
+  document.documentElement.style.setProperty("--header-height", headerEl.offsetHeight + "px");
 }
 
-window.addEventListener("load", updateHeaderHeight);
-window.addEventListener("resize", updateHeaderHeight);
-updateHeaderHeight();
+if (headerEl) {
+  updateHeaderHeight();
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(updateHeaderHeight).observe(headerEl);
+  } else {
+    window.addEventListener("load", updateHeaderHeight);
+    window.addEventListener("resize", updateHeaderHeight);
+  }
+}

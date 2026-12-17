@@ -38,16 +38,60 @@ function carregar_scripts_cromatografia() {
         cromatografia_asset_version( 'assets/css/style.css' )
     );
 
-    // 3. Script global (menu, busca, filtro de notícias, scroll UX)
+    // 3. Script global (menu, busca, filtros e scroll UX) carregado com defer no rodapé
     wp_enqueue_script(
         'menu-script',
         get_template_directory_uri() . '/assets/js/script-menu.js',
         array(),
         cromatografia_asset_version( 'assets/js/script-menu.js' ),
-        true
+        array(
+            'in_footer' => true,
+            'strategy'  => 'defer',
+        )
     );
 }
 add_action( 'wp_enqueue_scripts', 'carregar_scripts_cromatografia' );
+
+/**
+ * Remove scripts de emojis e metadados legados do cabeçalho do WordPress.
+ */
+function cromatografia_otimizar_wp_head() {
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+    remove_action( 'admin_print_styles', 'print_emoji_styles' );
+    remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+    remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+    remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+    remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+    add_filter( 'emoji_svg_url', '__return_false' );
+
+    remove_action( 'wp_head', 'rsd_link' );
+    remove_action( 'wp_head', 'wlwmanifest_link' );
+    remove_action( 'wp_head', 'wp_generator' );
+    remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+}
+add_action( 'init', 'cromatografia_otimizar_wp_head' );
+
+/**
+ * Remove CSS inline de blocos Gutenberg nas páginas de template customizado do tema,
+ * preservando-o em posts individuais e páginas genéricas editáveis no editor.
+ */
+function cromatografia_limpar_estilos_blocos() {
+    $is_custom_template = is_front_page()
+        || is_page( array( 'croma', 'labpoa', 'lat', 'lanagua', 'labitech', 'lta', 'noticias', 'publicacoes', 'equipe' ) )
+        || is_404();
+
+    if ( ! $is_custom_template ) {
+        return;
+    }
+
+    wp_dequeue_style( 'wp-block-library' );
+    wp_dequeue_style( 'wp-block-library-theme' );
+    wp_dequeue_style( 'classic-theme-styles' );
+    wp_dequeue_style( 'global-styles' );
+}
+add_action( 'wp_enqueue_scripts', 'cromatografia_limpar_estilos_blocos', 100 );
 
 /**
  * Habilita recursos essenciais do WordPress.
@@ -70,7 +114,7 @@ function cromatografia_config() {
 add_action( 'after_setup_theme', 'cromatografia_config' );
 
 /**
- * Centraliza tema visual, logos e título do cabeçalho/rodapé conforme a rota atual.
+ * Centraliza tema visual, logos, metadados SEO e título do cabeçalho/rodapé conforme a rota atual.
  */
 function cromatografia_get_page_context() {
     $context = array(
@@ -81,6 +125,7 @@ function cromatografia_get_page_context() {
         'title'       => 'Grupo de Cromatografia',
         'subtitle'    => 'UFC · DQAFQ',
         'watermark'   => 'Grupo de Cromatografia',
+        'description' => 'Grupo de Cromatografia da UFC: metodologias analíticas avançadas, tratamento de águas e efluentes, produção científica aberta e formação acadêmica.',
         'is_lab'      => false,
     );
 
@@ -92,6 +137,7 @@ function cromatografia_get_page_context() {
         $context['title']       = 'LabCroma';
         $context['subtitle']    = 'Laboratório de Cromatografia';
         $context['watermark']   = 'LabCroma · UFC';
+        $context['description'] = 'LabCroma (UFC): pesquisa e desenvolvimento de métodos por cromatografia gasosa (CG-MS, CG-BID e CG-FID) e preparo de amostras ambientais.';
         $context['is_lab']      = true;
     } elseif ( is_page( 'labitech' ) ) {
         $context['theme']       = 'green';
@@ -101,6 +147,7 @@ function cromatografia_get_page_context() {
         $context['title']       = 'LabItech';
         $context['subtitle']    = 'Tecnologias Renováveis';
         $context['watermark']   = 'LabItech · UFC';
+        $context['description'] = 'LabItech (UFC): inovação em protótipos eletrolíticos, automação de processos, energias renováveis e geração de hidrogênio de baixa emissão.';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lanagua' ) ) {
         $context['theme']       = 'light-blue';
@@ -110,6 +157,7 @@ function cromatografia_get_page_context() {
         $context['title']       = 'Lanagua';
         $context['subtitle']    = 'Análise de Água';
         $context['watermark']   = 'Lanagua · UFC';
+        $context['description'] = 'Lanagua (UFC): processos de adsorção, cromatografia de íons e monitoramento químico de qualidade da água e poluição atmosférica.';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lat' ) ) {
         $context['theme']       = 'red';
@@ -119,6 +167,7 @@ function cromatografia_get_page_context() {
         $context['title']       = 'LAT';
         $context['subtitle']    = 'Análise de Traços';
         $context['watermark']   = 'LAT · UFC';
+        $context['description'] = 'LAT (UFC): detecção de contaminantes emergentes, pesticidas, HPAs e metais pesados em níveis ultrabaixos por HPLC e FAAS.';
         $context['is_lab']      = true;
     } elseif ( is_page( 'labpoa' ) ) {
         $context['theme']       = 'dark-blue';
@@ -128,6 +177,7 @@ function cromatografia_get_page_context() {
         $context['title']       = '';
         $context['subtitle']    = 'Processos Oxidativos Avançados';
         $context['watermark']   = 'LabPOA · UFC';
+        $context['description'] = 'LabPOA (UFC): processos oxidativos avançados e técnicas eletroquímicas para tratamento de efluentes e produção de hidrogênio livre de carbono.';
         $context['is_lab']      = true;
     } elseif ( is_page( 'lta' ) ) {
         $context['theme']       = 'teal';
@@ -137,16 +187,27 @@ function cromatografia_get_page_context() {
         $context['title']       = '';
         $context['subtitle']    = 'Tecnologias Analíticas';
         $context['watermark']   = 'LTA · UFC';
+        $context['description'] = 'LTA (UFC): desenvolvimento e validação de metodologias analíticas sustentáveis por HPLC-DAD e técnicas modernas de preparo de amostras.';
         $context['is_lab']      = true;
-    } elseif ( is_page( 'noticias' ) || is_singular( 'post' ) ) {
+    } elseif ( is_singular( 'post' ) ) {
         $context['title']     = 'Notícias';
         $context['watermark'] = 'Divulgação Científica';
+        $resumo               = wp_strip_all_tags( get_the_excerpt() );
+        if ( ! empty( $resumo ) ) {
+            $context['description'] = wp_trim_words( $resumo, 26, '...' );
+        }
+    } elseif ( is_page( 'noticias' ) ) {
+        $context['title']       = 'Notícias';
+        $context['watermark']   = 'Divulgação Científica';
+        $context['description'] = 'Notícias, divulgação científica, defesas e eventos acadêmicos do Grupo de Cromatografia da UFC.';
     } elseif ( is_page( 'publicacoes' ) ) {
-        $context['title']     = 'Publicações';
-        $context['watermark'] = 'Produção Científica';
+        $context['title']       = 'Publicações';
+        $context['watermark']   = 'Produção Científica';
+        $context['description'] = 'Acervo completo de artigos científicos, teses, dissertações e livros publicados pelo Grupo de Cromatografia da UFC.';
     } elseif ( is_page( 'equipe' ) ) {
-        $context['title']     = 'Equipe';
-        $context['watermark'] = 'Pesquisadores · UFC';
+        $context['title']       = 'Equipe';
+        $context['watermark']   = 'Pesquisadores · UFC';
+        $context['description'] = 'Coordenadores, pesquisadores, doutorandos, mestrandos, estudantes de iniciação científica e egressos do Grupo de Cromatografia da UFC.';
     }
 
     return $context;

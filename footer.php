@@ -4,10 +4,12 @@ $brand_uri = get_template_directory_uri() . '/assets/img/brand/';
 
 $footer_news = new WP_Query(
     array(
-        'post_type'      => 'post',
-        'post_status'    => 'publish',
-        'posts_per_page' => 2,
-        'no_found_rows'  => true,
+        'post_type'              => 'post',
+        'post_status'            => 'publish',
+        'posts_per_page'         => 2,
+        'no_found_rows'          => true,
+        'update_post_term_cache' => false,
+        'ignore_sticky_posts'    => true,
     )
 );
 ?>
@@ -16,22 +18,22 @@ $footer_news = new WP_Query(
       <div class="site-container">
         <div class="lab-emblems-grid">
           <a href="<?php echo esc_url( home_url( '/croma' ) ); ?>" class="lab-emblem-item" title="LabCroma">
-            <img src="<?php echo esc_url( $brand_uri . 'logo-labcroma-colorido.svg' ); ?>" alt="Logo LabCroma" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logo-labcroma-colorido.svg' ); ?>" alt="Logo LabCroma" loading="lazy" decoding="async" />
           </a>
           <a href="<?php echo esc_url( home_url( '/labpoa' ) ); ?>" class="lab-emblem-item" title="LabPOA">
-            <img src="<?php echo esc_url( $brand_uri . 'logo-labpoa-colorido.svg' ); ?>" alt="Logo LabPOA" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logo-labpoa-colorido.svg' ); ?>" alt="Logo LabPOA" loading="lazy" decoding="async" />
           </a>
           <a href="<?php echo esc_url( home_url( '/lat' ) ); ?>" class="lab-emblem-item" title="LAT">
-            <img src="<?php echo esc_url( $brand_uri . 'logo-lat-colorido.svg' ); ?>" alt="Logo LAT" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logo-lat-colorido.svg' ); ?>" alt="Logo LAT" loading="lazy" decoding="async" />
           </a>
           <a href="<?php echo esc_url( home_url( '/lanagua' ) ); ?>" class="lab-emblem-item" title="Lanagua">
-            <img src="<?php echo esc_url( $brand_uri . 'logo-lanagua-colorido.svg' ); ?>" alt="Logo Lanagua" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logo-lanagua-colorido.svg' ); ?>" alt="Logo Lanagua" loading="lazy" decoding="async" />
           </a>
           <a href="<?php echo esc_url( home_url( '/labitech' ) ); ?>" class="lab-emblem-item" title="LabItech">
-            <img src="<?php echo esc_url( $brand_uri . 'logo-labitech-colorido.svg' ); ?>" alt="Logo LabItech" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logo-labitech-colorido.svg' ); ?>" alt="Logo LabItech" loading="lazy" decoding="async" />
           </a>
           <a href="<?php echo esc_url( home_url( '/lta' ) ); ?>" class="lab-emblem-item" title="LTA">
-            <img src="<?php echo esc_url( $brand_uri . 'logotipo-lta-colorido.png' ); ?>" alt="Logo LTA" loading="lazy" />
+            <img src="<?php echo esc_url( $brand_uri . 'logotipo-lta-colorido.png' ); ?>" alt="Logo LTA" loading="lazy" decoding="async" />
           </a>
         </div>
       </div>
@@ -71,6 +73,7 @@ $footer_news = new WP_Query(
                 alt="<?php echo esc_attr( $page_ctx['logo_alt'] ); ?>"
                 class="footer-brand-logo"
                 loading="lazy"
+                decoding="async"
               />
             <?php else : ?>
               <p class="footer-brand-heading">Grupo de Cromatografia</p>
@@ -83,6 +86,7 @@ $footer_news = new WP_Query(
               alt="Universidade Federal do Ceará (UFC)"
               class="logo-ufc"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -122,9 +126,9 @@ $footer_news = new WP_Query(
                         <span class="footer-post-thumb">
                           <?php
                           if ( has_post_thumbnail() ) {
-                              the_post_thumbnail( 'thumbnail', array( 'loading' => 'lazy' ) );
+                              the_post_thumbnail( 'thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
                           } else {
-                              echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="" loading="lazy" />';
+                              echo '<img src="' . esc_url( cromatografia_news_fallback_image() ) . '" alt="" loading="lazy" decoding="async" />';
                           }
                           ?>
                         </span>
