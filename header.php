@@ -1,6 +1,9 @@
 <?php
-$page_ctx  = cromatografia_get_page_context();
-$brand_uri = get_template_directory_uri() . '/assets/img/brand/';
+$page_ctx      = cromatografia_get_page_context();
+$brand_uri     = get_template_directory_uri() . '/assets/img/brand/';
+$canonical_url = cromatografia_get_canonical_url();
+$og_title      = ! empty( $page_ctx['seo_title'] ) ? $page_ctx['seo_title'] : wp_get_document_title();
+$og_type       = is_singular( 'post' ) ? 'article' : 'website';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="<?php echo esc_attr( $page_ctx['theme'] ); ?>">
@@ -8,6 +11,20 @@ $brand_uri = get_template_directory_uri() . '/assets/img/brand/';
     <meta charset="<?php bloginfo( 'charset' ); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
+    <?php if ( ! is_404() && ! empty( $canonical_url ) ) : ?>
+      <link rel="canonical" href="<?php echo esc_url( $canonical_url ); ?>" />
+      <meta property="og:url" content="<?php echo esc_url( $canonical_url ); ?>" />
+    <?php endif; ?>
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="<?php echo esc_attr( $og_type ); ?>" />
+    <meta property="og:site_name" content="Grupo de Cromatografia — UFC" />
+    <meta property="og:title" content="<?php echo esc_attr( $og_title ); ?>" />
+    <meta property="og:description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
+    <meta property="og:image" content="<?php echo esc_url( $page_ctx['og_image'] ); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<?php echo esc_attr( $og_title ); ?>" />
+    <meta name="twitter:description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
+    <meta name="twitter:image" content="<?php echo esc_url( $page_ctx['og_image'] ); ?>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" href="<?php echo esc_url( $brand_uri . 'favicon.svg' ); ?>" />
