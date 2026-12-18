@@ -24,6 +24,14 @@ $favicon_type  = substr( $favicon_file, -4 ) === '.png' ? 'image/png' : 'image/s
     <meta property="og:title" content="<?php echo esc_attr( $og_title ); ?>" />
     <meta property="og:description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
     <meta property="og:image" content="<?php echo esc_url( $page_ctx['og_image'] ); ?>" />
+    <?php if ( ! empty( $page_ctx['og_image_width'] ) && ! empty( $page_ctx['og_image_height'] ) ) : ?>
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="<?php echo esc_attr( (string) $page_ctx['og_image_width'] ); ?>" />
+      <meta property="og:image:height" content="<?php echo esc_attr( (string) $page_ctx['og_image_height'] ); ?>" />
+    <?php endif; ?>
+    <?php if ( ! empty( $page_ctx['og_image_alt'] ) ) : ?>
+      <meta property="og:image:alt" content="<?php echo esc_attr( $page_ctx['og_image_alt'] ); ?>" />
+    <?php endif; ?>
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<?php echo esc_attr( $og_title ); ?>" />
     <meta name="twitter:description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
