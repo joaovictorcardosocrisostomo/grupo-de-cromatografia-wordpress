@@ -4,6 +4,8 @@ $brand_uri     = get_template_directory_uri() . '/assets/img/brand/';
 $canonical_url = cromatografia_get_canonical_url();
 $og_title      = ! empty( $page_ctx['seo_title'] ) ? $page_ctx['seo_title'] : wp_get_document_title();
 $og_type       = is_singular( 'post' ) ? 'article' : 'website';
+$favicon_file  = ! empty( $page_ctx['favicon'] ) ? $page_ctx['favicon'] : 'favicon.svg';
+$favicon_type  = substr( $favicon_file, -4 ) === '.png' ? 'image/png' : 'image/svg+xml';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="<?php echo esc_attr( $page_ctx['theme'] ); ?>">
@@ -27,7 +29,7 @@ $og_type       = is_singular( 'post' ) ? 'article' : 'website';
     <meta name="twitter:image" content="<?php echo esc_url( $page_ctx['og_image'] ); ?>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="icon" href="<?php echo esc_url( $brand_uri . 'favicon.svg' ); ?>" />
+    <link rel="icon" type="<?php echo esc_attr( $favicon_type ); ?>" href="<?php echo esc_url( $brand_uri . $favicon_file ); ?>" />
     <?php wp_head(); ?>
   </head>
   <body <?php body_class(); ?> id="top">

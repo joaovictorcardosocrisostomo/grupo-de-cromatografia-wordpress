@@ -130,83 +130,97 @@ function cromatografia_get_page_context() {
         'subtitle'    => 'UFC · DQAFQ',
         'watermark'   => 'Grupo de Cromatografia',
         'description' => 'Grupo de Cromatografia da UFC: metodologias analíticas avançadas, tratamento de águas e efluentes, produção científica aberta e formação acadêmica.',
-        'seo_title'   => is_front_page() ? $default_title : '',
-        'og_image'    => $assets_uri . 'labs/gc-bid.jpg',
-        'is_lab'      => false,
+        'seo_title'     => is_front_page() ? $default_title : '',
+        'og_image'      => $assets_uri . 'labs/gc-bid.jpg',
+        'favicon'       => 'favicon.svg',
+        'lab_full_name' => '',
+        'is_lab'        => false,
     );
 
     if ( is_page( 'croma' ) ) {
-        $context['theme']       = 'orange';
-        $context['logo_header'] = 'logo-labcroma-colorido.svg';
-        $context['logo_footer'] = 'logotipo-labcroma-branco.svg';
-        $context['logo_alt']    = 'Logo LabCroma';
-        $context['title']       = 'LabCroma';
-        $context['subtitle']    = 'Laboratório de Cromatografia';
-        $context['watermark']   = 'LabCroma · UFC';
-        $context['description'] = 'LabCroma (UFC): pesquisa e desenvolvimento de métodos por cromatografia gasosa (CG-MS, CG-BID e CG-FID) e preparo de amostras ambientais.';
-        $context['seo_title']   = 'LabCroma — Laboratório de Cromatografia | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/gc-ms.jpg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'orange';
+        $context['logo_header']   = 'logo-labcroma-colorido.svg';
+        $context['logo_footer']   = 'logotipo-labcroma-branco.svg';
+        $context['logo_alt']      = 'Logo LabCroma';
+        $context['title']         = 'LabCroma';
+        $context['subtitle']      = 'Laboratório de Cromatografia';
+        $context['watermark']     = 'LabCroma · UFC';
+        $context['description']   = 'LabCroma (UFC): pesquisa e desenvolvimento de métodos por cromatografia gasosa (CG-MS, CG-BID e CG-FID) e preparo de amostras ambientais.';
+        $context['seo_title']     = 'LabCroma — Laboratório de Cromatografia | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/gc-ms.jpg';
+        $context['favicon']       = 'logo-labcroma-colorido.svg';
+        $context['lab_full_name'] = 'LabCroma — Laboratório de Cromatografia';
+        $context['is_lab']        = true;
     } elseif ( is_page( 'labitech' ) ) {
-        $context['theme']       = 'green';
-        $context['logo_header'] = 'logo-labitech-colorido.svg';
-        $context['logo_footer'] = 'logotipo-labitech-branco.svg';
-        $context['logo_alt']    = 'Logo LabItech';
-        $context['title']       = 'LabItech';
-        $context['subtitle']    = 'Tecnologias Renováveis';
-        $context['watermark']   = 'LabItech · UFC';
-        $context['description'] = 'LabItech (UFC): inovação em protótipos eletrolíticos, automação de processos, energias renováveis e geração de hidrogênio de baixa emissão.';
-        $context['seo_title']   = 'LabItech — Tecnologias Renováveis | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/impressorhorizontal.jpeg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'green';
+        $context['logo_header']   = 'logo-labitech-colorido.svg';
+        $context['logo_footer']   = 'logotipo-labitech-branco.svg';
+        $context['logo_alt']      = 'Logo LabItech';
+        $context['title']         = 'LabItech';
+        $context['subtitle']      = 'Tecnologias Renováveis';
+        $context['watermark']     = 'LabItech · UFC';
+        $context['description']   = 'LabItech (UFC): inovação em protótipos eletrolíticos, automação de processos, energias renováveis e geração de hidrogênio de baixa emissão.';
+        $context['seo_title']     = 'LabItech — Tecnologias Renováveis | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/impressorhorizontal.jpeg';
+        $context['favicon']       = 'logo-labitech-colorido.svg';
+        $context['lab_full_name'] = 'LabItech — Laboratório de Inovação em Tecnologias Renováveis';
+        $context['is_lab']        = true;
     } elseif ( is_page( 'lanagua' ) ) {
-        $context['theme']       = 'light-blue';
-        $context['logo_header'] = 'logo-lanagua-colorido.svg';
-        $context['logo_footer'] = 'logotipo-lanagua-branco.svg';
-        $context['logo_alt']    = 'Logo Lanagua';
-        $context['title']       = 'Lanagua';
-        $context['subtitle']    = 'Análise de Água';
-        $context['watermark']   = 'Lanagua · UFC';
-        $context['description'] = 'Lanagua (UFC): processos de adsorção, cromatografia de íons e monitoramento químico de qualidade da água e poluição atmosférica.';
-        $context['seo_title']   = 'Lanagua — Laboratório de Análise de Água | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/uvvishorizontal.jpeg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'light-blue';
+        $context['logo_header']   = 'logo-lanagua-colorido.svg';
+        $context['logo_footer']   = 'logotipo-lanagua-branco.svg';
+        $context['logo_alt']      = 'Logo Lanagua';
+        $context['title']         = 'Lanagua';
+        $context['subtitle']      = 'Análise de Água';
+        $context['watermark']     = 'Lanagua · UFC';
+        $context['description']   = 'Lanagua (UFC): processos de adsorção, cromatografia de íons e monitoramento químico de qualidade da água e poluição atmosférica.';
+        $context['seo_title']     = 'Lanagua — Laboratório de Análise de Água | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/uvvishorizontal.jpeg';
+        $context['favicon']       = 'logo-lanagua-colorido.svg';
+        $context['lab_full_name'] = 'Lanagua — Laboratório de Análise de Água';
+        $context['is_lab']        = true;
     } elseif ( is_page( 'lat' ) ) {
-        $context['theme']       = 'red';
-        $context['logo_header'] = 'logo-lat-colorido.svg';
-        $context['logo_footer'] = 'logotipo-lat-branco.svg';
-        $context['logo_alt']    = 'Logo LAT';
-        $context['title']       = 'LAT';
-        $context['subtitle']    = 'Análise de Traços';
-        $context['watermark']   = 'LAT · UFC';
-        $context['description'] = 'LAT (UFC): detecção de contaminantes emergentes, pesticidas, HPAs e metais pesados em níveis ultrabaixos por HPLC e FAAS.';
-        $context['seo_title']   = 'LAT — Laboratório de Análise de Traços | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/absorlathorizontal.jpeg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'red';
+        $context['logo_header']   = 'logo-lat-colorido.svg';
+        $context['logo_footer']   = 'logotipo-lat-branco.svg';
+        $context['logo_alt']      = 'Logo LAT';
+        $context['title']         = 'LAT';
+        $context['subtitle']      = 'Análise de Traços';
+        $context['watermark']     = 'LAT · UFC';
+        $context['description']   = 'LAT (UFC): detecção de contaminantes emergentes, pesticidas, HPAs e metais pesados em níveis ultrabaixos por HPLC e FAAS.';
+        $context['seo_title']     = 'LAT — Laboratório de Análise de Traços | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/absorlathorizontal.jpeg';
+        $context['favicon']       = 'logo-lat-colorido.svg';
+        $context['lab_full_name'] = 'LAT — Laboratório de Análise de Traços';
+        $context['is_lab']        = true;
     } elseif ( is_page( 'labpoa' ) ) {
-        $context['theme']       = 'dark-blue';
-        $context['logo_header'] = 'logotipo-labpoa-colorido.svg';
-        $context['logo_footer'] = 'logotipo-labpoa-branco.svg';
-        $context['logo_alt']    = 'Logo LabPOA';
-        $context['title']       = '';
-        $context['subtitle']    = 'Processos Oxidativos Avançados';
-        $context['watermark']   = 'LabPOA · UFC';
-        $context['description'] = 'LabPOA (UFC): processos oxidativos avançados e técnicas eletroquímicas para tratamento de efluentes e produção de hidrogênio livre de carbono.';
-        $context['seo_title']   = 'LabPOA — Processos Oxidativos Avançados | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/toc.jpg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'dark-blue';
+        $context['logo_header']   = 'logotipo-labpoa-colorido.svg';
+        $context['logo_footer']   = 'logotipo-labpoa-branco.svg';
+        $context['logo_alt']      = 'Logo LabPOA';
+        $context['title']         = '';
+        $context['subtitle']      = 'Processos Oxidativos Avançados';
+        $context['watermark']     = 'LabPOA · UFC';
+        $context['description']   = 'LabPOA (UFC): processos oxidativos avançados e técnicas eletroquímicas para tratamento de efluentes e produção de hidrogênio livre de carbono.';
+        $context['seo_title']     = 'LabPOA — Processos Oxidativos Avançados | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/toc.jpg';
+        $context['favicon']       = 'logo-labpoa-colorido.svg';
+        $context['lab_full_name'] = 'LabPOA — Laboratório de Processos Oxidativos Avançados';
+        $context['is_lab']        = true;
     } elseif ( is_page( 'lta' ) ) {
-        $context['theme']       = 'teal';
-        $context['logo_header'] = 'logotipo-lta-colorido.png';
-        $context['logo_footer'] = 'logotipo-lta-branco.png';
-        $context['logo_alt']    = 'Logo LTA — Laboratório de Tecnologias Analíticas';
-        $context['title']       = '';
-        $context['subtitle']    = 'Tecnologias Analíticas';
-        $context['watermark']   = 'LTA · UFC';
-        $context['description'] = 'LTA (UFC): desenvolvimento e validação de metodologias analíticas sustentáveis por HPLC-DAD e técnicas modernas de preparo de amostras.';
-        $context['seo_title']   = 'LTA — Laboratório de Tecnologias Analíticas | Grupo de Cromatografia (UFC)';
-        $context['og_image']    = $assets_uri . 'labs/lta-lab.jpg';
-        $context['is_lab']      = true;
+        $context['theme']         = 'teal';
+        $context['logo_header']   = 'logotipo-lta-colorido.png';
+        $context['logo_footer']   = 'logotipo-lta-branco.png';
+        $context['logo_alt']      = 'Logo LTA — Laboratório de Tecnologias Analíticas';
+        $context['title']         = '';
+        $context['subtitle']      = 'Tecnologias Analíticas';
+        $context['watermark']     = 'LTA · UFC';
+        $context['description']   = 'LTA (UFC): desenvolvimento e validação de metodologias analíticas sustentáveis por HPLC-DAD e técnicas modernas de preparo de amostras.';
+        $context['seo_title']     = 'LTA — Laboratório de Tecnologias Analíticas | Grupo de Cromatografia (UFC)';
+        $context['og_image']      = $assets_uri . 'labs/lta-lab.jpg';
+        $context['favicon']       = 'favicon-lta.png';
+        $context['lab_full_name'] = 'LTA — Laboratório de Tecnologias Analíticas';
+        $context['is_lab']        = true;
     } elseif ( is_singular( 'post' ) ) {
         $post_id                = get_queried_object_id();
         $context['title']       = 'Notícias';
@@ -333,6 +347,29 @@ function cromatografia_render_json_ld() {
             ),
         ),
     );
+
+    if ( ! empty( $page_ctx['is_lab'] ) && ! empty( $page_ctx['lab_full_name'] ) ) {
+        $lab_logo_file = ! empty( $page_ctx['logo_header'] ) ? $page_ctx['logo_header'] : $page_ctx['favicon'];
+        $lab_logo_url  = get_template_directory_uri() . '/assets/img/brand/' . $lab_logo_file;
+        $graph[]       = array(
+            '@type'       => 'WebPage',
+            '@id'         => $canonical_url . '#webpage',
+            'url'         => $canonical_url,
+            'name'        => $page_ctx['seo_title'],
+            'description' => $page_ctx['description'],
+            'inLanguage'  => 'pt-BR',
+            'isPartOf'    => array( '@id' => $website_id ),
+            'about'       => array(
+                '@type'              => 'ResearchOrganization',
+                'name'               => $page_ctx['lab_full_name'],
+                'alternateName'      => $page_ctx['watermark'],
+                'url'                => $canonical_url,
+                'logo'               => $lab_logo_url,
+                'image'              => $page_ctx['og_image'],
+                'parentOrganization' => array( '@id' => $org_id ),
+            ),
+        );
+    }
 
     if ( is_singular( 'post' ) ) {
         $post_id = get_queried_object_id();
