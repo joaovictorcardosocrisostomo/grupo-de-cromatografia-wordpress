@@ -12,6 +12,7 @@ $favicon_type  = substr( $favicon_file, -4 ) === '.png' ? 'image/png' : 'image/s
   <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="mHvQtxtFezjT8CuXZ8GHTAW-gB1FkMJ_qD6Hijg1Ymk" />
     <meta name="description" content="<?php echo esc_attr( $page_ctx['description'] ); ?>" />
     <?php if ( ! is_404() && ! empty( $canonical_url ) ) : ?>
       <link rel="canonical" href="<?php echo esc_url( $canonical_url ); ?>" />
